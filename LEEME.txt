@@ -1,0 +1,20 @@
+HAPPY OLIVA - PAQUETE PWA
+
+PUBLICAR EN GITHUB PAGES:
+1. Descomprime este paquete.
+2. Sube TODO el contenido de esta carpeta a la carpeta raíz del repositorio HAPPY-OLIVA (la misma donde está configurado GitHub Pages: main / root).
+3. Asegúrate de que index.html quede directamente en la raíz, no dentro de una subcarpeta.
+4. Confirma el commit y espera a que Actions termine correctamente.
+5. Abre https://dacmarfa.github.io/HAPPY-OLIVA/ en Chrome Android y usa el menú Instalar aplicación o Añadir a pantalla principal.
+
+CONTENIDO:
+- index.html: aplicación Happy Oliva con pestaña Modo rápido añadida.
+- manifest.webmanifest: identidad e iconos instalables.
+- service-worker.js: caché del shell para apertura offline después de la primera carga.
+- icons/: iconos de instalación derivados del logo proporcionado.
+
+DATOS Y PRIVACIDAD:
+La app conserva el almacenamiento local del navegador en el mismo origen. GitHub Pages no sincroniza automáticamente datos entre dispositivos. Exporta respaldos JSON y guárdalos en un lugar privado; no los subas al repositorio público.
+
+NOTA:
+Este paquete se entrega como ZIP porque el entorno de creación no dispone de compresor RAR. GitHub acepta subir los archivos descomprimidos; no subas el ZIP como sustituto de los archivos del sitio.

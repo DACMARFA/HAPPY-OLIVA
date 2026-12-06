@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 <head>
+  <meta name="theme-color" content="#173D29">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Happy Oliva">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#173D29" />
@@ -289,8 +296,8 @@
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
       gap: 6px;
     }
 
@@ -325,10 +332,9 @@
     .mobile-nav .nav-btn {
       flex-direction: column;
       gap: 3px;
-      font-size: 0.68rem;
-      padding: 7px 2px;
+      font-size: 0.72rem;
+      padding: 7px 4px;
       border-radius: 12px;
-      min-width: 0;
     }
 
     .nav-btn.active {
@@ -1156,60 +1162,6 @@
       white-space: nowrap;
     }
 
-
-
-    /* ==================== HAPPY OLIVA · MODO RÁPIDO ==================== */
-    .rapid-shell { display: grid; gap: 14px; }
-    .rapid-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .rapid-heading h2 { margin:0; font-size:1.18rem; font-weight:900; letter-spacing:-0.025em; }
-    .rapid-heading p { margin:5px 0 0; color:var(--text-muted); font-size:.83rem; }
-    .rapid-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .rapid-btn {
-      appearance:none; border:1px solid var(--border); border-radius:20px; min-height:172px;
-      padding:16px 14px; color:var(--text); background:var(--bg-card); cursor:pointer;
-      display:flex; flex-direction:column; justify-content:space-between; align-items:stretch; text-align:left;
-      box-shadow:var(--shadow-sm); position:relative; overflow:hidden;
-      transition:transform 130ms var(--ease), border-color 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
-      font-family:inherit; touch-action:manipulation;
-    }
-    .rapid-btn::after { content:""; position:absolute; width:100px; height:100px; border-radius:50%; right:-34px; bottom:-42px; opacity:.10; pointer-events:none; background:currentColor; }
-    .rapid-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:var(--shadow); }
-    .rapid-btn:active:not(:disabled) { transform:scale(.975); }
-    .rapid-btn:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-    .rapid-btn.eco { border-color:var(--eco-border); }
-    .rapid-btn.rica { border-color:var(--rica-border); }
-    .rapid-btn.eco .rapid-price, .rapid-btn.eco .rapid-product { color:var(--eco); }
-    .rapid-btn.rica .rapid-price, .rapid-btn.rica .rapid-product { color:var(--rica); }
-    .rapid-btn:disabled { opacity:.48; cursor:not-allowed; filter:saturate(.55); }
-    .rapid-btn.is-recorded { animation:rapidPulse 320ms var(--ease); }
-    @keyframes rapidPulse { 0%{transform:scale(1)} 45%{transform:scale(.965)} 100%{transform:scale(1)} }
-    .rapid-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .rapid-product { font-size:.8rem; font-weight:900; letter-spacing:.045em; text-transform:uppercase; }
-    .rapid-method { font-size:.72rem; color:var(--text-muted); font-weight:700; }
-    .rapid-price { display:block; font-size:clamp(1.9rem,5vw,2.45rem); line-height:1; font-weight:950; letter-spacing:-.045em; margin:12px 0 8px; }
-    .rapid-action-label { font-size:.78rem; font-weight:800; }
-    .rapid-counter { font-size:.73rem; color:var(--text-muted); margin-top:5px; }
-    .rapid-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    .rapid-summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-    .rapid-summary { background:var(--bg-card-2); border:1px solid var(--border); border-radius:14px; padding:12px; min-width:0; }
-    .rapid-summary-label { display:block; color:var(--text-muted); font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.045em; }
-    .rapid-summary-value { display:block; font-weight:900; font-size:1.12rem; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .rapid-zone { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .rapid-zone label { color:var(--text-muted); font-size:.76rem; font-weight:800; }
-    .rapid-zone select { width:auto; min-width:150px; max-width:100%; }
-    .rapid-feedback { min-height:22px; color:var(--success); font-size:.82rem; font-weight:800; }
-    .rapid-undo { padding:8px 11px; font-size:.77rem; }
-    @media (max-width:420px) {
-      .rapid-grid { gap:9px; }
-      .rapid-btn { min-height:158px; padding:13px 11px; border-radius:16px; }
-      .rapid-summary-grid { gap:7px; }
-      .rapid-summary { padding:9px; }
-      .rapid-summary-value { font-size:1rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .rapid-btn.is-recorded { animation:none; }
-    }
-
     /* Reduced Motion Accessibility */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1260,23 +1212,8 @@
         Para usar tu propio archivo de imagen en el futuro, reemplaza el <svg> de abajo por:
         <img src="tu-logo-happy-oliva.png" alt="Happy Oliva" />
       -->
-      <div class="brand-logo" id="happy-oliva-logo-slot" aria-hidden="true">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <rect width="100" height="100" rx="24" fill="#173D29" />
-          <g transform="translate(49 57) rotate(24)">
-            <ellipse cx="0" cy="0" rx="23" ry="29" fill="#DDA62A" />
-            <path d="M 11 -22 A 22 28 0 0 1 -11 25 A 20 25 0 0 0 15 -14 Z" fill="#82C33E" />
-            <path d="M -13 -16 A 18 22 0 0 1 -4 -22" stroke="#EEF5F2" stroke-width="4.2" stroke-linecap="round" fill="none" />
-            <circle cx="-6" cy="-2" r="2.9" fill="#173D29" />
-            <circle cx="8" cy="-2" r="2.9" fill="#173D29" />
-            <path d="M -3 3 Q 1 8 6 3" stroke="#173D29" stroke-width="2.7" stroke-linecap="round" fill="none" />
-          </g>
-          <path d="M 55 31 Q 60 20 67 16" stroke="#7CC443" stroke-width="4.5" stroke-linecap="round" fill="none" />
-          <ellipse cx="57" cy="31" rx="5.5" ry="2.6" transform="rotate(24 57 31)" fill="none" stroke="#173D29" stroke-width="2.4" />
-          <path d="M 57 26 Q 42 12 34 18 Q 43 29 57 26 Z" fill="#82C33E" />
-          <path d="M 55 25 Q 45 19 39 18" stroke="#173D29" stroke-width="1.5" stroke-linecap="round" fill="none" />
-          <path d="M 60 27 Q 71 21 76 26 Q 69 32 60 27 Z" fill="#EEF5F2" />
-        </svg>
+      <div class="brand-logo" id="happy-oliva-logo-slot">
+        <img src="./icons/icon-192.png" alt="Logo Happy Oliva" />
       </div>
 
       <div class="brand-text">
@@ -1284,7 +1221,7 @@
           <span class="brand-title">HAPPY OLIVA</span>
           <span class="brand-batch-pill" id="header-batch-name">Lote #1 · Inicio Chiclayo</span>
         </div>
-        <div class="brand-sub">Control de ventas, inventario y ruta</div>
+        <div class="brand-sub">Nissan B12 GLP · Control de Ruta & Contabilidad</div>
       </div>
     </div>
 
@@ -1298,12 +1235,32 @@
 
     <div class="topbar-actions">
       <span class="pill-stat highlight num" id="header-today-sales">Hoy: S/ 0.00</span>
-      <span class="pill-stat num" id="header-stock-kg">Stock: 47.70 kg</span>
+      <span class="pill-stat num" id="header-stock-kg">Stock: 47.7 kg</span>
       <button class="btn btn-icon" id="theme-toggle" title="Cambiar modo Sol / Noche" aria-label="Cambiar modo claro u oscuro">☀️</button>
     </div>
   </header>
 
   <main class="container">
+
+    <!-- ==================== MODO RAPIDO ==================== -->
+    <section id="tab-rapido" class="tab-panel">
+      <div class="card" style="max-width:760px;margin:0 auto 16px;">
+        <div class="card-header"><h2 class="card-title">⚡ Modo rápido · Venta al toque</h2><span class="badge badge-success">250 g por toque</span></div>
+        <p style="color:var(--text-muted);margin-top:0;">Toca una sola vez cuando entregues cada bolsita. La venta se registra inmediatamente.</p>
+        <div class="grid grid-2" style="gap:14px;">
+          <button class="tap-btn eco" style="min-height:145px;" onclick="quickModeSale('economica','Efectivo')"><span class="tap-top"><span class="tap-title">ECONÓMICA · EFECTIVO</span><span class="tap-plus">+</span></span><span class="tap-price">S/ 3.00</span><span class="tap-meta">¼ kg · 250 g</span></button>
+          <button class="tap-btn eco" style="min-height:145px;" onclick="quickModeSale('economica','Yape/Plin')"><span class="tap-top"><span class="tap-title">ECONÓMICA · YAPE / PLIN</span><span class="tap-plus">+</span></span><span class="tap-price">S/ 3.00</span><span class="tap-meta">¼ kg · 250 g</span></button>
+          <button class="tap-btn rica" style="min-height:145px;" onclick="quickModeSale('rica','Efectivo')"><span class="tap-top"><span class="tap-title">RICA · EFECTIVO</span><span class="tap-plus">+</span></span><span class="tap-price">S/ 5.00</span><span class="tap-meta">¼ kg · 250 g</span></button>
+          <button class="tap-btn rica" style="min-height:145px;" onclick="quickModeSale('rica','Yape/Plin')"><span class="tap-top"><span class="tap-title">RICA · YAPE / PLIN</span><span class="tap-plus">+</span></span><span class="tap-price">S/ 5.00</span><span class="tap-meta">¼ kg · 250 g</span></button>
+        </div>
+        <div class="ticket-total-box" style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;"><strong>Ventas rápidas de hoy</strong><strong id="quick-today-total" class="num">S/ 0.00</strong></div>
+          <div class="kpi-sub" id="quick-today-meta">0 porciones · 0.00 kg</div>
+          <div class="kpi-sub" id="quick-today-methods">Efectivo: S/ 0.00 · Yape/Plin: S/ 0.00</div>
+        </div>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:0;">Cada toque registra una venta individual en el historial y descuenta 250 g del inventario. Usa «Deshacer» en el aviso inferior si te equivocas.</p>
+      </div>
+    </section>
 
     <!-- ==================== TAB 1: VENDER (POS) ==================== -->
     <section id="tab-vender" class="tab-panel active">
@@ -1476,69 +1433,7 @@
       </div>
     </section>
 
-
-
-    <!-- ==================== TAB 2: MODO RÁPIDO ==================== -->
-    <section id="tab-rapido" class="tab-panel">
-      <div class="rapid-shell">
-        <div class="card">
-          <div class="rapid-heading">
-            <div>
-              <h2>⚡ Modo rápido</h2>
-              <p>Un toque por cada bolsita de 250 g. La venta se guarda al instante, sin carrito ni formularios.</p>
-            </div>
-            <span class="badge badge-success">Registro inmediato</span>
-          </div>
-          <div class="rapid-zone" style="margin-top:14px;">
-            <label for="rapid-zone-select">Zona de venta:</label>
-            <select id="rapid-zone-select" onchange="selectRapidZone(this.value)" aria-label="Zona para las ventas rápidas"></select>
-            <span class="caption" style="font-size:.72rem;color:var(--text-muted);">Se aplica a cada toque.</span>
-          </div>
-        </div>
-
-        <div class="rapid-grid" aria-label="Botones para registrar ventas rápidas">
-          <button type="button" class="rapid-btn eco" id="rapid-eco-cash" onclick="recordRapidSale('economica','Efectivo',this)">
-            <span class="rapid-top"><span class="rapid-product">Económica</span><span class="rapid-method">💵 Efectivo</span></span>
-            <span><strong class="rapid-price" id="rapid-eco-cash-price">S/ 3.00</strong><span class="rapid-action-label">TOCAR · +1 BOLSITA</span></span>
-            <span class="rapid-counter" id="rapid-eco-cash-count">Hoy: 0 porciones</span>
-          </button>
-          <button type="button" class="rapid-btn eco" id="rapid-eco-yape" onclick="recordRapidSale('economica','Yape/Plin',this)">
-            <span class="rapid-top"><span class="rapid-product">Económica</span><span class="rapid-method">📱 Yape / Plin</span></span>
-            <span><strong class="rapid-price" id="rapid-eco-yape-price">S/ 3.00</strong><span class="rapid-action-label">TOCAR · +1 BOLSITA</span></span>
-            <span class="rapid-counter" id="rapid-eco-yape-count">Hoy: 0 porciones</span>
-          </button>
-          <button type="button" class="rapid-btn rica" id="rapid-rica-cash" onclick="recordRapidSale('rica','Efectivo',this)">
-            <span class="rapid-top"><span class="rapid-product">Rica</span><span class="rapid-method">💵 Efectivo</span></span>
-            <span><strong class="rapid-price" id="rapid-rica-cash-price">S/ 5.00</strong><span class="rapid-action-label">TOCAR · +1 BOLSITA</span></span>
-            <span class="rapid-counter" id="rapid-rica-cash-count">Hoy: 0 porciones</span>
-          </button>
-          <button type="button" class="rapid-btn rica" id="rapid-rica-yape" onclick="recordRapidSale('rica','Yape/Plin',this)">
-            <span class="rapid-top"><span class="rapid-product">Rica</span><span class="rapid-method">📱 Yape / Plin</span></span>
-            <span><strong class="rapid-price" id="rapid-rica-yape-price">S/ 5.00</strong><span class="rapid-action-label">TOCAR · +1 BOLSITA</span></span>
-            <span class="rapid-counter" id="rapid-rica-yape-count">Hoy: 0 porciones</span>
-          </button>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">📊 Resumen de ventas rápidas de hoy</h3>
-            <span class="badge badge-muted" id="rapid-today-count">0 operaciones</span>
-          </div>
-          <div class="rapid-summary-grid">
-            <div class="rapid-summary"><span class="rapid-summary-label">Ingresos</span><strong class="rapid-summary-value" id="rapid-today-revenue">S/ 0.00</strong></div>
-            <div class="rapid-summary"><span class="rapid-summary-label">Porciones</span><strong class="rapid-summary-value" id="rapid-today-portions">0</strong></div>
-            <div class="rapid-summary"><span class="rapid-summary-label">Peso vendido</span><strong class="rapid-summary-value" id="rapid-today-kg">0.00 kg</strong></div>
-          </div>
-          <div class="rapid-footer" style="margin-top:13px;">
-            <div class="rapid-feedback" id="rapid-feedback" role="status" aria-live="polite">Listo para registrar ventas.</div>
-            <button type="button" class="btn btn-danger rapid-undo" id="rapid-undo-btn" onclick="undoLastRapidSale()" disabled>↶ Deshacer último toque</button>
-          </div>
-          <p style="margin:7px 0 0;color:var(--text-muted);font-size:.72rem;">Cada toque crea una venta individual y descuenta 250 g del inventario inmediatamente. No necesitas finalizar una tanda.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: GASTOS & MERMA ==================== -->
+    <!-- ==================== TAB 2: GASTOS & MERMA ==================== -->
     <section id="tab-gastos" class="tab-panel">
       <div class="grid grid-2">
         <!-- Expenses -->
@@ -1701,7 +1596,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-top">
-            <span class="kpi-label" title="Utilidad neta del período dividida entre el costo de ventas, gastos y mermas del período">ROI del período</span>
+            <span class="kpi-label">ROI Vendido</span>
             <span class="kpi-icon-dot">🎯</span>
           </div>
           <div class="kpi-value num" id="rep-kpi-roi">0.0%</div>
@@ -1842,10 +1737,7 @@
       <span style="font-size:1.15rem;">🛒</span>
       <span>Vender</span>
     </button>
-    <button class="nav-btn" data-tab="rapido">
-      <span style="font-size:1.15rem;">⚡</span>
-      <span>Rápido</span>
-    </button>
+    <button class="nav-btn" data-tab="rapido"><span style="font-size:1.15rem;">⚡</span><span>Rápido</span></button>
     <button class="nav-btn" data-tab="gastos">
       <span style="font-size:1.15rem;">⛽</span>
       <span>Gastos</span>
@@ -2014,7 +1906,6 @@
       if (tabName === 'reportes') renderReports();
       if (tabName === 'lotes') renderBatchTab();
       if (tabName === 'gastos') renderExpensesTab();
-      if (tabName === 'rapido') renderRapidMode();
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -2022,8 +1913,6 @@
     });
 
     // ==================== CORE CALCULATIONS ====================
-    const STOCK_TOLERANCE_KG = 0.0005; // medio gramo de tolerancia por precisión decimal
-
     function getCostPerKg(prod) {
       if (!prod.initialKg || prod.initialKg <= 0) return 0;
       return prod.investment / prod.initialKg;
@@ -2091,13 +1980,10 @@
       stats.netProfit = round2(stats.grossProfit - stats.expensesTotal - stats.shrinkCost);
       stats.totalSoldKg = round3(stats.byProd.economica.soldKg + stats.byProd.rica.soldKg);
 
-      // Existencia real calculada. No ocultar saldos negativos: indican una inconsistencia
-      // que debe corregirse y nunca deben convertirse silenciosamente en cero.
       stats.remainingKg = {
-        economica: round3(prods.economica.initialKg - stats.byProd.economica.soldKg - stats.byProd.economica.shrinkKg + (prods.economica.adjustmentKg || 0)),
-        rica: round3(prods.rica.initialKg - stats.byProd.rica.soldKg - stats.byProd.rica.shrinkKg + (prods.rica.adjustmentKg || 0))
+        economica: Math.max(0, round3(prods.economica.initialKg - stats.byProd.economica.soldKg - stats.byProd.economica.shrinkKg + (prods.economica.adjustmentKg || 0))),
+        rica: Math.max(0, round3(prods.rica.initialKg - stats.byProd.rica.soldKg - stats.byProd.rica.shrinkKg + (prods.rica.adjustmentKg || 0)))
       };
-      stats.stockIsConsistent = stats.remainingKg.economica >= -STOCK_TOLERANCE_KG && stats.remainingKg.rica >= -STOCK_TOLERANCE_KG;
       stats.totalRemainingKg = round3(stats.remainingKg.economica + stats.remainingKg.rica);
 
       stats.totalCashOut = round2(stats.totalInvestment + stats.expensesTotal);
@@ -2105,39 +1991,6 @@
       stats.recoveryPct = stats.totalCashOut > 0 ? Math.min(100, round2((stats.revenue / stats.totalCashOut) * 100)) : 0;
 
       return stats;
-    }
-
-    // Valida las cantidades solicitadas contra el stock disponible del lote.
-    // Los gramos se comparan por tipo de producto y se admite una tolerancia de 1 g por redondeos.
-    function validateStockForItems(items, options = {}) {
-      const requested = { economica: 0, rica: 0 };
-      for (const item of items) {
-        if (!item || !['economica', 'rica'].includes(item.product)) {
-          showToast('No se reconoce el tipo de aceituna de esta operación');
-          return false;
-        }
-        const grams = Number(item.grams);
-        if (!Number.isFinite(grams) || grams <= 0) {
-          showToast('El peso de la operación debe ser mayor a cero');
-          return false;
-        }
-        requested[item.product] += grams / 1000;
-      }
-
-      const stats = getBatchStats();
-      for (const key of ['economica', 'rica']) {
-        const available = stats.remainingKg[key];
-        if (available < -STOCK_TOLERANCE_KG) {
-          showToast(`Inventario inconsistente de ${key === 'economica' ? 'económica' : 'rica'}. Revisa el ajuste físico antes de vender.`);
-          return false;
-        }
-        if (requested[key] > available + STOCK_TOLERANCE_KG) {
-          const label = key === 'economica' ? 'económica' : 'rica';
-          showToast(`Stock insuficiente de aceituna ${label}. Disponible: ${fmtKg(Math.max(0, available))}; solicitado: ${fmtKg(requested[key])}.`);
-          return false;
-        }
-      }
-      return true;
     }
 
     // ==================== POS (VENDER) ====================
@@ -2201,12 +2054,8 @@
     }
 
     function addToTicket(item) {
-      const pending = ticket.map(t => ({ product: t.product, grams: t.grams * t.qty }));
-      pending.push({ product: item.product, grams: item.grams });
-      if (!validateStockForItems(pending)) return;
-
       const existing = ticket.find(t => t.product === item.product && t.grams === item.grams && t.amount === item.amount);
-      const flashKey = `${item.product}_${item.grams}_${item.amount}`;
+      let flashKey = `${item.product}_${item.grams}_${item.amount}`;
       if (existing) {
         existing.qty += 1;
       } else {
@@ -2217,13 +2066,6 @@
 
     function updateTicketQty(idx, delta) {
       if (!ticket[idx]) return;
-      if (delta > 0) {
-        const pending = ticket.map((t, i) => ({
-          product: t.product,
-          grams: t.grams * (t.qty + (i === idx ? delta : 0))
-        }));
-        if (!validateStockForItems(pending)) return;
-      }
       ticket[idx].qty += delta;
       if (ticket[idx].qty <= 0) ticket.splice(idx, 1);
       renderTicket();
@@ -2359,25 +2201,43 @@
           amount: round2(t.amount * t.qty)
         });
       }
-      if (recordSale(expanded)) clearTicket();
+      recordSale(expanded);
+      clearTicket();
     }
 
-    function recordSale(items, options = {}) {
-      if (!validateStockForItems(items)) return false;
-      const total = round2(items.reduce((s, i) => s + Number(i.amount || 0), 0));
-      if (!Number.isFinite(total) || total <= 0 || items.some(i => !Number.isFinite(Number(i.amount)) || Number(i.amount) <= 0)) {
-        showToast('El importe de la venta debe ser mayor a cero');
-        return false;
+    function quickModeSale(product, method) {
+      const p = state.activeBatch.products[product];
+      const price = round2(p.pricePerKg * 0.25);
+      const remaining = getBatchStats().remainingKg[product];
+      if (remaining + 1e-9 < 0.25) {
+        showToast(`Stock insuficiente de ${product === 'economica' ? 'económica' : 'rica'}. Quedan ${remaining.toFixed(3)} kg.`);
+        return;
       }
-      const customZone = document.getElementById('zone-custom').value.trim();
-      const zone = options.zone || getActiveZone();
-      if (!options.zone && customZone) {
+      selectedPayMethod = method;
+      recordSale([{ product, label: '¼ kg (250 g) · Modo rápido', grams: 250, amount: price }]);
+    }
+
+    function renderQuickModeStats() {
+      const today = getLocalDateStr();
+      const sales = state.activeBatch.sales.filter(s => s.date === today);
+      const total = round2(sales.reduce((a,s) => a + s.total, 0));
+      const grams = sales.reduce((a,s) => a + s.items.reduce((x,i) => x + i.grams, 0), 0);
+      const cash = round2(sales.filter(s => s.method === 'Efectivo').reduce((a,s) => a+s.total,0));
+      const digital = round2(sales.filter(s => s.method === 'Yape/Plin').reduce((a,s) => a+s.total,0));
+      const t=document.getElementById('quick-today-total'); if(t) t.textContent=fmtS(total);
+      const m=document.getElementById('quick-today-meta'); if(m) m.textContent=`${sales.reduce((a,s)=>a+s.items.length,0)} porciones/ítems · ${(grams/1000).toFixed(2)} kg vendidos hoy`;
+      const p=document.getElementById('quick-today-methods'); if(p) p.textContent=`Efectivo: ${fmtS(cash)} · Yape/Plin: ${fmtS(digital)}`;
+    }
+
+    function recordSale(items) {
+      const total = round2(items.reduce((s, i) => s + i.amount, 0));
+      const zone = getActiveZone();
+      if (document.getElementById('zone-custom').value.trim()) {
         if (!state.zones.includes(zone)) state.zones.push(zone);
         state.lastZone = zone;
         document.getElementById('zone-custom').value = '';
         renderZones();
       }
-      const method = options.method || selectedPayMethod;
 
       const sale = {
         id: 'v_' + uid(),
@@ -2385,150 +2245,17 @@
         time: getLocalTimeStr(),
         items,
         total,
-        method,
-        zone,
-        source: options.source || 'venta_normal'
+        method: selectedPayMethod,
+        zone
       };
 
       state.activeBatch.sales.unshift(sale);
       saveState();
-      // El modo rápido evita redibujar reportes, formularios y lotes en cada toque.
-      // Solo actualiza el stock, la actividad de hoy y sus propios contadores.
-      if (options.source === 'modo_rapido') {
-        renderPosHeaderAndList();
-        renderRapidMode();
-      } else {
+      refreshAll();
+      showToast(`Venta registrada: ${fmtS(total)} (${selectedPayMethod})`, () => {
+        state.activeBatch.sales = state.activeBatch.sales.filter(x => x.id !== sale.id);
+        saveState();
         refreshAll();
-      }
-      if (!options.silent) {
-        showToast(`Venta registrada: ${fmtS(total)} (${method})`, () => {
-          state.activeBatch.sales = state.activeBatch.sales.filter(x => x.id !== sale.id);
-          saveState();
-          refreshAll();
-        });
-      }
-      return sale;
-    }
-
-
-
-    // ==================== MODO RÁPIDO · UN TOQUE POR BOLSITA ====================
-    function selectRapidZone(zone) {
-      if (!zone || !state.zones.includes(zone)) return;
-      state.lastZone = zone;
-      saveState();
-      renderZones();
-      renderRapidMode();
-    }
-
-    function recordRapidSale(product, method, button) {
-      if (!['economica', 'rica'].includes(product) || !['Efectivo', 'Yape/Plin'].includes(method)) {
-        showToast('No se pudo identificar el producto o medio de pago');
-        return;
-      }
-      const productData = state.activeBatch.products[product];
-      const amount = round2(Number(productData.pricePerKg) * 0.25);
-      if (!Number.isFinite(amount) || amount <= 0) {
-        showToast('Revisa el precio de venta configurado para este producto');
-        return;
-      }
-      const sale = recordSale([{
-        product,
-        label: '¼ kg (250 g)',
-        grams: 250,
-        amount
-      }], {
-        method,
-        zone: state.lastZone || 'Sin zona',
-        source: 'modo_rapido',
-        silent: true
-      });
-      if (!sale) return;
-
-      if (button) {
-        button.classList.remove('is-recorded');
-        void button.offsetWidth;
-        button.classList.add('is-recorded');
-      }
-      const feedback = document.getElementById('rapid-feedback');
-      if (feedback) feedback.textContent = `✓ ${product === 'economica' ? 'Económica' : 'Rica'} registrada · ${fmtS(amount)} · ${method}`;
-    }
-
-    function renderRapidMode() {
-      const batch = state.activeBatch;
-      const today = getLocalDateStr();
-      const rapidSales = batch.sales.filter(s => s.source === 'modo_rapido' && s.date === today);
-      const summary = {
-        economica: { cash: 0, yape: 0 },
-        rica: { cash: 0, yape: 0 },
-        revenue: 0, portions: 0, grams: 0
-      };
-      for (const sale of rapidSales) {
-        summary.revenue += Number(sale.total) || 0;
-        for (const item of sale.items || []) {
-          const key = item.product;
-          if (!summary[key]) continue;
-          const portions = (Number(item.grams) || 0) / 250;
-          summary.portions += portions;
-          summary.grams += Number(item.grams) || 0;
-          const methodKey = sale.method === 'Yape/Plin' ? 'yape' : 'cash';
-          summary[key][methodKey] += portions;
-        }
-      }
-
-      const ecoPrice = round2(batch.products.economica.pricePerKg * 0.25);
-      const ricaPrice = round2(batch.products.rica.pricePerKg * 0.25);
-      document.getElementById('rapid-eco-cash-price').textContent = fmtS(ecoPrice);
-      document.getElementById('rapid-eco-yape-price').textContent = fmtS(ecoPrice);
-      document.getElementById('rapid-rica-cash-price').textContent = fmtS(ricaPrice);
-      document.getElementById('rapid-rica-yape-price').textContent = fmtS(ricaPrice);
-
-      document.getElementById('rapid-eco-cash-count').textContent = `Hoy: ${summary.economica.cash} porciones`;
-      document.getElementById('rapid-eco-yape-count').textContent = `Hoy: ${summary.economica.yape} porciones`;
-      document.getElementById('rapid-rica-cash-count').textContent = `Hoy: ${summary.rica.cash} porciones`;
-      document.getElementById('rapid-rica-yape-count').textContent = `Hoy: ${summary.rica.yape} porciones`;
-      document.getElementById('rapid-today-count').textContent = `${rapidSales.length} operaciones`;
-      document.getElementById('rapid-today-revenue').textContent = fmtS(summary.revenue);
-      document.getElementById('rapid-today-portions').textContent = String(summary.portions);
-      document.getElementById('rapid-today-kg').textContent = `${(summary.grams / 1000).toFixed(2)} kg`;
-
-      const stats = getBatchStats();
-      document.getElementById('rapid-eco-cash').disabled = stats.remainingKg.economica < 0.25 - STOCK_TOLERANCE_KG;
-      document.getElementById('rapid-eco-yape').disabled = stats.remainingKg.economica < 0.25 - STOCK_TOLERANCE_KG;
-      document.getElementById('rapid-rica-cash').disabled = stats.remainingKg.rica < 0.25 - STOCK_TOLERANCE_KG;
-      document.getElementById('rapid-rica-yape').disabled = stats.remainingKg.rica < 0.25 - STOCK_TOLERANCE_KG;
-
-      const zoneSelect = document.getElementById('rapid-zone-select');
-      if (zoneSelect) {
-        const current = state.lastZone || state.zones[0] || 'Sin zona';
-        zoneSelect.innerHTML = state.zones.map(z => `<option value="${escapeHtml(z)}">${escapeHtml(z)}</option>`).join('');
-        if (!state.zones.includes(current)) state.zones.unshift(current);
-        zoneSelect.value = current;
-      }
-      const undoButton = document.getElementById('rapid-undo-btn');
-      const lastRapid = batch.sales.find(s => s.source === 'modo_rapido' && s.date === today);
-      if (undoButton) undoButton.disabled = !lastRapid;
-    }
-
-    function undoLastRapidSale() {
-      const today = getLocalDateStr();
-      const target = state.activeBatch.sales.find(s => s.source === 'modo_rapido' && s.date === today);
-      if (!target) {
-        showToast('No hay un toque del modo rápido para deshacer hoy');
-        return;
-      }
-      openConfirmModal({
-        title: 'Deshacer último toque',
-        message: `¿Retirar la última venta rápida de ${fmtS(target.total)} (${target.method})? El inventario se devolverá automáticamente.`,
-        confirmLabel: 'Sí, deshacer',
-        danger: true,
-        onConfirm: () => {
-          state.activeBatch.sales = state.activeBatch.sales.filter(s => s.id !== target.id);
-          saveState();
-          refreshAll();
-          document.getElementById('rapid-feedback').textContent = 'Último toque deshecho. El stock fue restituido.';
-          showToast('Último toque deshecho');
-        }
       });
     }
 
@@ -2760,13 +2487,8 @@
       e.preventDefault();
       const product = document.getElementById('shrink-prod').value;
       const grams = Number(document.getElementById('shrink-grams').value);
-      if (!Number.isFinite(grams) || grams <= 0) {
+      if (!grams || grams <= 0) {
         showToast('Ingresa los gramos perdidos');
-        return;
-      }
-      const availableKg = getBatchStats().remainingKg[product];
-      if (availableKg < -STOCK_TOLERANCE_KG || grams / 1000 > availableKg + STOCK_TOLERANCE_KG) {
-        showToast(`La merma supera el stock disponible (${fmtKg(Math.max(0, availableKg))}). Revisa el inventario.`);
         return;
       }
       const date = document.getElementById('shrink-date').value || getLocalDateStr();
@@ -3132,9 +2854,8 @@
       const estRemRev = round2(fullStats.remainingKg.economica * avgPriceEco + fullStats.remainingKg.rica * avgPriceRica);
       const estFinalRev = round2(fullStats.revenue + estRemRev);
       const estFinalNet = round2(estFinalRev - fullStats.totalInvestment - fullStats.expensesTotal);
-      // El ROI proyectado del lote usa la misma base que el ROI histórico: inversión en mercadería.
-      const estFinalROI = fullStats.totalInvestment > 0
-        ? round2((estFinalNet / fullStats.totalInvestment) * 100)
+      const estFinalROI = (fullStats.totalInvestment + fullStats.expensesTotal) > 0
+        ? round2((estFinalNet / (fullStats.totalInvestment + fullStats.expensesTotal)) * 100)
         : 0;
 
       document.getElementById('projection-box').innerHTML = `
@@ -3152,7 +2873,7 @@
             <strong style="color:var(--accent-strong); font-size:1.05rem;">${fmtS(estFinalNet)}</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <span style="color:var(--text-muted);">ROI final proyectado sobre inversión en mercadería:</span>
+            <span style="color:var(--text-muted);">ROI final proyectado del lote:</span>
             <span class="badge badge-success">${estFinalROI.toFixed(1)}%</span>
           </div>
         </div>
@@ -3541,9 +3262,7 @@
                 <th>Periodo</th>
                 <th class="right">Inversión</th>
                 <th class="right">Ventas</th>
-                <th class="right">Costo venta</th>
                 <th class="right">Gastos</th>
-                <th class="right">Merma</th>
                 <th class="right">Utilidad Neta</th>
                 <th class="right">ROI</th>
               </tr>
@@ -3555,10 +3274,8 @@
                   <td>${b.createdAt} → ${b.closedAt}</td>
                   <td class="right">${fmtS(b.investment)}</td>
                   <td class="right">${fmtS(b.revenue)}</td>
-                  <td class="right">${fmtS(b.cogs || 0)}</td>
                   <td class="right">${fmtS(b.expenses)}</td>
-                  <td class="right">${fmtS(b.shrinkCost || 0)}</td>
-                  <td class="right" style="color:${Number(b.netProfit) >= 0 ? 'var(--success)' : 'var(--danger)'}; font-weight:800;">${fmtS(b.netProfit)}</td>
+                  <td class="right" style="color:var(--success); font-weight:800;">${fmtS(b.netProfit)}</td>
                   <td class="right"><span class="badge badge-success">${b.roi.toFixed(1)}%</span></td>
                 </tr>
               `).join('')}
@@ -3595,41 +3312,13 @@
       const stats = getBatchStats();
       const newEco = Number(document.getElementById('adj-eco').value);
       const newRica = Number(document.getElementById('adj-rica').value);
-      if (!Number.isFinite(newEco) || !Number.isFinite(newRica) || newEco < 0 || newRica < 0) {
-        showToast('El stock físico debe ser un número válido y no puede ser negativo');
-        return;
-      }
       const batch = state.activeBatch;
-      const adjustments = [
-        { key: 'economica', actual: newEco, label: 'Económica' },
-        { key: 'rica', actual: newRica, label: 'Rica' }
-      ];
-      let shortagesRegistered = false;
-      for (const item of adjustments) {
-        const bookKg = stats.remainingKg[item.key];
-        const differenceKg = round3(item.actual - bookKg);
-        if (differenceKg < -STOCK_TOLERANCE_KG) {
-          // Un faltante físico se registra como merma para reconocer su costo,
-          // en lugar de desaparecer silenciosamente mediante un ajuste negativo.
-          batch.shrinkages.unshift({
-            id: 'm_' + uid(),
-            date: getLocalDateStr(),
-            product: item.key,
-            grams: Math.round(Math.abs(differenceKg) * 1000),
-            reason: 'Faltante por ajuste físico'
-          });
-          shortagesRegistered = true;
-        } else if (differenceKg > STOCK_TOLERANCE_KG) {
-          // Los sobrantes físicos se incorporan como ajuste positivo al stock.
-          batch.products[item.key].adjustmentKg = round3((batch.products[item.key].adjustmentKg || 0) + differenceKg);
-        }
-      }
+      batch.products.economica.adjustmentKg = round3((batch.products.economica.adjustmentKg || 0) + (newEco - stats.remainingKg.economica));
+      batch.products.rica.adjustmentKg = round3((batch.products.rica.adjustmentKg || 0) + (newRica - stats.remainingKg.rica));
       saveState();
       closeModal();
       refreshAll();
-      showToast(shortagesRegistered
-        ? 'Inventario cuadrado: los faltantes se registraron como merma valorizada'
-        : 'Inventario físico cuadrado correctamente');
+      showToast('Inventario físico cuadrado correctamente');
     }
 
     function openEditBatchModal() {
@@ -3658,35 +3347,13 @@
     function submitEditBatch(e) {
       e.preventDefault();
       const b = state.activeBatch;
-      const values = {
-        ecoKg: Number(document.getElementById('eb-eco-kg').value),
-        ecoCost: Number(document.getElementById('eb-eco-inv').value),
-        ecoPrice: Number(document.getElementById('eb-eco-p').value),
-        ricaKg: Number(document.getElementById('eb-rica-kg').value),
-        ricaCost: Number(document.getElementById('eb-rica-inv').value),
-        ricaPrice: Number(document.getElementById('eb-rica-p').value)
-      };
-      if (Object.values(values).some(v => !Number.isFinite(v) || v <= 0)) {
-        showToast('Los kilos, costos y precios deben ser mayores a cero');
-        return;
-      }
-      const hasMovements = b.sales.length > 0 || b.shrinkages.length > 0;
-      if (hasMovements && (
-        Math.abs(values.ecoKg - b.products.economica.initialKg) > 0.0001 ||
-        Math.abs(values.ecoCost - b.products.economica.investment) > 0.005 ||
-        Math.abs(values.ricaKg - b.products.rica.initialKg) > 0.0001 ||
-        Math.abs(values.ricaCost - b.products.rica.investment) > 0.005
-      )) {
-        showToast('No cambies los kilos iniciales ni el costo de compra después de registrar ventas o mermas: alteraría el costo histórico. Ajusta únicamente precios o realiza un nuevo lote.');
-        return;
-      }
       b.name = document.getElementById('eb-name').value.trim();
-      b.products.economica.initialKg = values.ecoKg;
-      b.products.economica.investment = values.ecoCost;
-      b.products.economica.pricePerKg = values.ecoPrice;
-      b.products.rica.initialKg = values.ricaKg;
-      b.products.rica.investment = values.ricaCost;
-      b.products.rica.pricePerKg = values.ricaPrice;
+      b.products.economica.initialKg = Number(document.getElementById('eb-eco-kg').value);
+      b.products.economica.investment = Number(document.getElementById('eb-eco-inv').value);
+      b.products.economica.pricePerKg = Number(document.getElementById('eb-eco-p').value);
+      b.products.rica.initialKg = Number(document.getElementById('eb-rica-kg').value);
+      b.products.rica.investment = Number(document.getElementById('eb-rica-inv').value);
+      b.products.rica.pricePerKg = Number(document.getElementById('eb-rica-p').value);
       saveState();
       closeModal();
       refreshAll();
@@ -3696,19 +3363,10 @@
     function openNewBatchModal() {
       const nextNum = state.activeBatch.number + 1;
       const stats = getBatchStats();
-      const hasRemainingStock = stats.remainingKg.economica > STOCK_TOLERANCE_KG || stats.remainingKg.rica > STOCK_TOLERANCE_KG;
-      if (!stats.stockIsConsistent) {
-        showToast('No se puede cerrar el lote: hay existencias negativas. Corrige el inventario antes de continuar.');
-        return;
-      }
-      if (hasRemainingStock) {
-        showToast(`Antes de cerrar el lote, registra la venta o merma de la mercadería restante: Económica ${fmtKg(stats.remainingKg.economica)} · Rica ${fmtKg(stats.remainingKg.rica)}.`);
-        return;
-      }
       openModal(`Cerrar Lote #${state.activeBatch.number} e Iniciar Lote #${nextNum}`, `
         <div style="background:var(--bg-card-2); padding:11px 13px; border-radius:12px; border:1px solid var(--border); margin-bottom:13px; font-size:0.83rem;" class="num">
           <strong>Resumen que se archivará en tu historial:</strong><br/>
-          Ventas: ${fmtS(stats.revenue)} · Costo de venta: ${fmtS(stats.cogs)} · Gastos: ${fmtS(stats.expensesTotal)} · Mermas: ${fmtS(stats.shrinkCost)} · <strong>Utilidad Neta: ${fmtS(stats.netProfit)}</strong>
+          Ventas: ${fmtS(stats.revenue)} · Gastos: ${fmtS(stats.expensesTotal)} · <strong>Utilidad Neta: ${fmtS(stats.netProfit)}</strong>
         </div>
         <form onsubmit="submitNewBatch(event, ${nextNum})">
           <label class="field" style="margin-bottom:10px;">
@@ -3716,14 +3374,14 @@
             <input type="text" id="nb-name" value="Lote #${nextNum} · Recompra" required />
           </label>
           <div class="form-row cols-3">
-            <label class="field">Eco Kg comprados<input type="number" min="0.001" step="0.01" id="nb-eco-kg" value="${state.activeBatch.products.economica.initialKg}" required /></label>
-            <label class="field">Eco Costo total (S/)<input type="number" min="0.01" step="0.01" id="nb-eco-inv" value="${state.activeBatch.products.economica.investment}" required /></label>
-            <label class="field">Eco Venta/kg<input type="number" min="0.01" step="0.01" id="nb-eco-p" value="${state.activeBatch.products.economica.pricePerKg}" required /></label>
+            <label class="field">Eco Kg nuevos<input type="number" step="0.1" id="nb-eco-kg" value="47.7" required /></label>
+            <label class="field">Eco Costo (S/)<input type="number" step="0.5" id="nb-eco-inv" value="180" required /></label>
+            <label class="field">Eco Venta/kg<input type="number" step="0.5" id="nb-eco-p" value="${state.activeBatch.products.economica.pricePerKg}" required /></label>
           </div>
           <div class="form-row cols-3">
-            <label class="field">Rica Kg comprados<input type="number" min="0.001" step="0.01" id="nb-rica-kg" value="${state.activeBatch.products.rica.initialKg}" required /></label>
-            <label class="field">Rica Costo total (S/)<input type="number" min="0.01" step="0.01" id="nb-rica-inv" value="${state.activeBatch.products.rica.investment}" required /></label>
-            <label class="field">Rica Venta/kg<input type="number" min="0.01" step="0.01" id="nb-rica-p" value="${state.activeBatch.products.rica.pricePerKg}" required /></label>
+            <label class="field">Rica Kg nuevos<input type="number" step="0.1" id="nb-rica-kg" value="31.8" required /></label>
+            <label class="field">Rica Costo (S/)<input type="number" step="0.5" id="nb-rica-inv" value="225" required /></label>
+            <label class="field">Rica Venta/kg<input type="number" step="0.5" id="nb-rica-p" value="${state.activeBatch.products.rica.pricePerKg}" required /></label>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Archivar Actual y Arrancar Lote #${nextNum}</button>
         </form>
@@ -3734,50 +3392,27 @@
       e.preventDefault();
       const b = state.activeBatch;
       const stats = getBatchStats(b);
-      if (!stats.stockIsConsistent || stats.remainingKg.economica > STOCK_TOLERANCE_KG || stats.remainingKg.rica > STOCK_TOLERANCE_KG) {
-        showToast('No se puede cerrar: primero debes dejar el inventario del lote en cero y sin saldos negativos.');
-        return;
-      }
-
-      const nextValues = {
-        ecoKg: Number(document.getElementById('nb-eco-kg').value),
-        ecoCost: Number(document.getElementById('nb-eco-inv').value),
-        ecoPrice: Number(document.getElementById('nb-eco-p').value),
-        ricaKg: Number(document.getElementById('nb-rica-kg').value),
-        ricaCost: Number(document.getElementById('nb-rica-inv').value),
-        ricaPrice: Number(document.getElementById('nb-rica-p').value)
-      };
-      if (!document.getElementById('nb-name').value.trim() || Object.values(nextValues).some(v => !Number.isFinite(v) || v <= 0)) {
-        showToast('Completa el nuevo lote con kilos, costos y precios mayores a cero');
-        return;
-      }
-
-      // Resultado económico del lote: ingresos menos costo de la mercadería vendida,
-      // gastos operativos y costo de las mermas. La inversión no se resta dos veces.
-      const netProfit = stats.netProfit;
-      const roiBase = stats.totalInvestment;
+      const base = stats.totalInvestment + stats.expensesTotal;
+      const cashNet = round2(stats.revenue - base);
       state.closedBatches.unshift({
         name: b.name,
         createdAt: b.createdAt,
         closedAt: getLocalDateStr(),
         investment: stats.totalInvestment,
         revenue: stats.revenue,
-        cogs: stats.cogs,
         expenses: stats.expensesTotal,
-        shrinkCost: stats.shrinkCost,
-        grossProfit: stats.grossProfit,
-        netProfit,
-        roi: roiBase > 0 ? round2((netProfit / roiBase) * 100) : 0
+        netProfit: cashNet,
+        roi: base > 0 ? round2((cashNet / base) * 100) : 0
       });
 
       const nb = createDefaultBatch(nextNum);
       nb.name = document.getElementById('nb-name').value.trim();
-      nb.products.economica.initialKg = nextValues.ecoKg;
-      nb.products.economica.investment = nextValues.ecoCost;
-      nb.products.economica.pricePerKg = nextValues.ecoPrice;
-      nb.products.rica.initialKg = nextValues.ricaKg;
-      nb.products.rica.investment = nextValues.ricaCost;
-      nb.products.rica.pricePerKg = nextValues.ricaPrice;
+      nb.products.economica.initialKg = Number(document.getElementById('nb-eco-kg').value);
+      nb.products.economica.investment = Number(document.getElementById('nb-eco-inv').value);
+      nb.products.economica.pricePerKg = Number(document.getElementById('nb-eco-p').value);
+      nb.products.rica.initialKg = Number(document.getElementById('nb-rica-kg').value);
+      nb.products.rica.investment = Number(document.getElementById('nb-rica-inv').value);
+      nb.products.rica.pricePerKg = Number(document.getElementById('nb-rica-p').value);
 
       state.activeBatch = nb;
       saveState();
@@ -3957,10 +3592,10 @@
     // ==================== INIT ====================
     function refreshAll() {
       renderQuickButtons();
+      renderQuickModeStats();
       renderZones();
       renderPosHeaderAndList();
       renderTicket();
-      renderRapidMode();
       renderExpensesTab();
       renderReports();
       renderBatchTab();
@@ -3970,6 +3605,13 @@
     document.getElementById('rep-from').value = state.activeBatch.createdAt || getLocalDateStr();
     document.getElementById('rep-to').value = getLocalDateStr();
     refreshAll();
+
+    // Progressive Web App: register service worker relative to GitHub Pages project path
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA service worker:', err));
+      });
+    }
   </script>
 </body>
 </html>
