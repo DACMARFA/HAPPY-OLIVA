@@ -1,20 +1,32 @@
-HAPPY OLIVA - PAQUETE PWA
+HAPPY OLIVA - VERSION 2 (ACTUALIZACION)
 
-PUBLICAR EN GITHUB PAGES:
-1. Descomprime este paquete.
-2. Sube TODO el contenido de esta carpeta a la carpeta raíz del repositorio HAPPY-OLIVA (la misma donde está configurado GitHub Pages: main / root).
-3. Asegúrate de que index.html quede directamente en la raíz, no dentro de una subcarpeta.
-4. Confirma el commit y espera a que Actions termine correctamente.
-5. Abre https://dacmarfa.github.io/HAPPY-OLIVA/ en Chrome Android y usa el menú Instalar aplicación o Añadir a pantalla principal.
+COMO SUBIRLA A GITHUB (reemplaza la version anterior)
+1. Descomprime este zip.
+2. En tu repositorio HAPPY-OLIVA, sube TODO el contenido de la carpeta Happy_Oliva_PWA
+   (index.html, styles.css, app.js, service-worker.js, manifest.webmanifest, carpetas fonts e icons).
+   Los archivos que ya existen se reemplazan; styles.css, app.js y fonts/ son nuevos.
+3. index.html debe quedar en la raiz del repositorio, no dentro de una subcarpeta.
+4. Confirma el commit y espera a que termine Actions.
+5. En el celular: abre la app (con internet) y ciérrala y ábrela de nuevo una vez.
+   La version nueva se descarga sola. Si ves el aviso "Hay una version nueva", toca Actualizar.
 
-CONTENIDO:
-- index.html: aplicación Happy Oliva con pestaña Modo rápido añadida.
-- manifest.webmanifest: identidad e iconos instalables.
-- service-worker.js: caché del shell para apertura offline después de la primera carga.
-- icons/: iconos de instalación derivados del logo proporcionado.
+TUS DATOS
+- Se mantienen: la app usa la misma llave de almacenamiento que antes.
+- Aun asi, ANTES de actualizar entra a Lotes > Guardar respaldo (o Enviar respaldo) por seguridad.
+- No subas tus respaldos .json al repositorio publico.
 
-DATOS Y PRIVACIDAD:
-La app conserva el almacenamiento local del navegador en el mismo origen. GitHub Pages no sincroniza automáticamente datos entre dispositivos. Exporta respaldos JSON y guárdalos en un lugar privado; no los subas al repositorio público.
+QUE CAMBIO
+- Diseño nuevo, pensado para usar de pie y con una mano. Modo claro por defecto (se ve mejor al sol); el modo noche sigue disponible.
+- Menu inferior corregido (antes se rompia en dos filas).
+- Modo rapido: 4 botones grandes siempre visibles (Economica/Rica x Efectivo/Yape), contador por boton,
+  zona elegible, "Deshacer" siempre a la mano, caja del dia, pantalla encendida opcional.
+- Vender: barra de cobro abajo con el total; el pedido se abre como hoja con vuelto (billetes hasta S/ 100).
+- Cambiar el medio de pago de una venta ya registrada (toca la etiqueta Efectivo/Yape en Actividad de hoy).
+- Cierre del dia con envio por WhatsApp.
+- Aviso de stock insuficiente, zonas editables, merma de degustacion en un toque.
+- Reportes: ventas por hora, cuartos que faltan para recuperar capital, ganancia por cuarto.
+- Respaldo: boton para enviarlo por WhatsApp/Drive, recordatorio y copia automatica antes de borrar o restaurar.
+- La app instalada ahora se actualiza sola cuando subes cambios (antes se quedaba con la version vieja).
 
-NOTA:
-Este paquete se entrega como ZIP porque el entorno de creación no dispone de compresor RAR. GitHub acepta subir los archivos descomprimidos; no subas el ZIP como sustituto de los archivos del sitio.
+PARA FUTURAS ACTUALIZACIONES
+Cada vez que cambies archivos, abre service-worker.js y cambia el numero de VERSION (por ejemplo v2.0.1).

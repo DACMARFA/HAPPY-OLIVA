@@ -1,1519 +1,352 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
-  <meta name="theme-color" content="#173D29">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Happy Oliva">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#173D29" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Happy Oliva · Control de ventas</title>
+  <meta name="description" content="Control personal de ventas, inventario y caja de Happy Oliva." />
+  <meta name="theme-color" content="#123524" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Happy Oliva" />
-  <title>Happy Oliva · Gestión Personal de Aceitunas</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23173D29'/%3E%3Cg transform='translate(50 56) rotate(24)'%3E%3Cellipse cx='0' cy='0' rx='23' ry='29' fill='%23DDA62A'/%3E%3Cpath d='M 11 -22 A 22 28 0 0 1 -10 25 A 20 26 0 0 0 15 -14 Z' fill='%237CC443'/%3E%3Cpath d='M -13 -16 A 18 22 0 0 1 -5 -22' stroke='%23EEF5F2' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='-6' cy='-2' r='2.8' fill='%23173D29'/%3E%3Ccircle cx='8' cy='-2' r='2.8' fill='%23173D29'/%3E%3Cpath d='M -3 3 Q 1 8 6 3' stroke='%23173D29' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3Cpath d='M 57 30 Q 61 20 67 16' stroke='%237CC443' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M 58 26 Q 43 13 35 19 Q 44 29 58 26 Z' fill='%237CC443'/%3E%3Cpath d='M 61 27 Q 71 21 76 26 Q 69 32 61 27 Z' fill='%23EEF5F2'/%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --forest: #173D29;
-      --forest-2: #215439;
-      --lime: #7CC443;
-      --lime-bright: #93DD59;
-      --gold: #F0B443;
-      --soft-white: #EEF5F2;
-
-      --bg: #0C1110;
-      --bg-elev: #111917;
-      --bg-card: #15211D;
-      --bg-card-2: #1C2B25;
-      --bg-hover: #22352E;
-      --border: #263A32;
-      --border-soft: rgba(124, 196, 67, 0.16);
-      --text: #EEF5F2;
-      --text-muted: #98B2A6;
-
-      --accent: #7CC443;
-      --accent-strong: #93DD59;
-      --accent-soft: rgba(124, 196, 67, 0.15);
-      --gold-soft: rgba(240, 180, 67, 0.16);
-
-      --eco: #38BDF8;
-      --eco-soft: rgba(56, 189, 248, 0.14);
-      --eco-border: rgba(56, 189, 248, 0.30);
-
-      --rica: #F0B443;
-      --rica-soft: rgba(240, 180, 67, 0.15);
-      --rica-border: rgba(240, 180, 67, 0.34);
-
-      --danger: #F87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
-      --success: #34D399;
-      --success-soft: rgba(52, 211, 153, 0.15);
-
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
-      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.22);
-      --radius: 18px;
-      --radius-md: 14px;
-      --radius-sm: 11px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    [data-theme="light"] {
-      --bg: #F3F6F4;
-      --bg-elev: #FFFFFF;
-      --bg-card: #FFFFFF;
-      --bg-card-2: #ECF2EE;
-      --bg-hover: #E1ECE5;
-      --border: #D6E3DA;
-      --border-soft: rgba(23, 61, 41, 0.12);
-      --text: #12241B;
-      --text-muted: #567063;
-
-      --accent: #5FA829;
-      --accent-strong: #173D29;
-      --accent-soft: rgba(124, 196, 67, 0.17);
-      --gold: #C9860D;
-      --gold-soft: rgba(240, 180, 67, 0.19);
-
-      --eco: #0284C7;
-      --eco-soft: rgba(2, 132, 199, 0.10);
-      --eco-border: rgba(2, 132, 199, 0.28);
-
-      --rica: #C9860D;
-      --rica-soft: rgba(240, 180, 67, 0.18);
-      --rica-border: rgba(201, 134, 13, 0.32);
-
-      --danger: #DC2626;
-      --danger-soft: rgba(220, 38, 38, 0.10);
-      --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
-
-      --shadow: 0 8px 26px rgba(23, 61, 41, 0.07);
-      --shadow-sm: 0 2px 10px rgba(23, 61, 41, 0.05);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.48;
-      padding-bottom: 92px;
-      transition: background-color 220ms var(--ease), color 220ms var(--ease);
-    }
-
-    .num {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Animations */
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes kpiPop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.05); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes rowSlideIn {
-      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes tapFlash {
-      0% { box-shadow: 0 0 0 0 rgba(124, 196, 67, 0.55); }
-      100% { box-shadow: 0 0 0 10px rgba(124, 196, 67, 0); }
-    }
-
-    .kpi-pop {
-      animation: kpiPop 260ms var(--ease);
-    }
-
-    .row-flash {
-      animation: rowSlideIn 220ms var(--ease);
-    }
-
-    .tap-flash {
-      animation: tapFlash 300ms var(--ease);
-    }
-
-    /* ==================== TOPBAR ==================== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    /* Espacio oficial del logotipo HAPPY OLIVA (reemplazable por PNG/SVG propio) */
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: var(--forest);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(23, 61, 41, 0.35), inset 0 0 0 1px rgba(238, 245, 242, 0.14);
-      transition: transform 200ms var(--ease);
-    }
-
-    .brand:hover .brand-logo {
-      transform: rotate(-4deg) scale(1.04);
-    }
-
-    .brand-logo svg,
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .brand-text {
-      min-width: 0;
-    }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 1.06rem;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
-
-    .brand-batch-pill {
-      font-size: 0.71rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-      border: 1px solid var(--border-soft);
-      white-space: nowrap;
-      max-width: 190px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .pill-stat {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: none;
-      white-space: nowrap;
-      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
-    }
-
-    .pill-stat.highlight {
-      background: var(--accent-soft);
-      border-color: var(--border-soft);
-      color: var(--accent-strong);
-    }
-
-    @media (min-width: 760px) {
-      .pill-stat { display: inline-flex; align-items: center; gap: 6px; }
-    }
-
-    /* ==================== NAVIGATION ==================== */
-    .desktop-nav {
-      display: none;
-      gap: 4px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 14px;
-    }
-
-    @media (min-width: 960px) {
-      .desktop-nav { display: flex; }
-      body { padding-bottom: 36px; }
-    }
-
-    .mobile-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 45;
-      background: color-mix(in srgb, var(--bg-elev) 94%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-      gap: 6px;
-    }
-
-    @media (min-width: 960px) {
-      .mobile-nav { display: none; }
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 8px 13px;
-      border-radius: 11px;
-      cursor: pointer;
-      transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 120ms var(--ease);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .nav-btn:hover {
-      color: var(--text);
-      background: color-mix(in srgb, var(--accent-soft) 50%, transparent);
-    }
-
-    .nav-btn:active { transform: scale(0.96); }
-
-    .mobile-nav .nav-btn {
-      flex-direction: column;
-      gap: 3px;
-      font-size: 0.72rem;
-      padding: 7px 4px;
-      border-radius: 12px;
-    }
-
-    .nav-btn.active {
-      background: var(--forest);
-      color: var(--soft-white);
-      box-shadow: 0 3px 10px rgba(23, 61, 41, 0.25);
-    }
-
-    [data-theme="dark"] .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-      box-shadow: none;
-      border: 1px solid rgba(124, 196, 67, 0.25);
-    }
-
-    /* ==================== LAYOUT ==================== */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 18px 16px;
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active {
-      display: block;
-      animation: panelIn 240ms var(--ease);
-    }
-
-    .grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .grid-2 { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: 1fr; }
-    .grid-4 { grid-template-columns: repeat(2, 1fr); }
-
-    @media (min-width: 720px) {
-      .grid-2 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
-      .grid-4 { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .pos-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (min-width: 960px) {
-      .pos-layout {
-        grid-template-columns: 1.32fr 0.98fr;
-      }
-    }
-
-    /* ==================== CARDS & KPIs ==================== */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-soft);
-    }
-
-    .kpi-card.hero-kpi {
-      background: linear-gradient(145deg, var(--forest) 0%, #1E4E34 100%);
-      color: var(--soft-white);
-      border-color: rgba(124, 196, 67, 0.28);
-    }
-
-    .kpi-card.hero-kpi .kpi-label,
-    .kpi-card.hero-kpi .kpi-sub {
-      color: rgba(238, 245, 242, 0.78);
-    }
-
-    .kpi-card.hero-kpi::after {
-      content: "";
-      position: absolute;
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: rgba(124, 196, 67, 0.14);
-      right: -28px;
-      top: -28px;
-      pointer-events: none;
-    }
-
-    .kpi-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .kpi-icon-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
-      background: var(--bg-card-2);
-      flex-shrink: 0;
-    }
-
-    .kpi-card.hero-kpi .kpi-icon-dot {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .kpi-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .kpi-value {
-      font-size: 1.48rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-
-    .kpi-sub {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Recovery mini ring */
-    .recovery-flex {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .ring-wrap {
-      width: 52px;
-      height: 52px;
-      flex-shrink: 0;
-      position: relative;
-      display: grid;
-      place-items: center;
-    }
-
-    .ring-wrap svg {
-      transform: rotate(-90deg);
-      width: 52px;
-      height: 52px;
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: var(--bg-card-2);
-      stroke-width: 6;
-    }
-
-    .ring-fg {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 6;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 450ms var(--ease);
-    }
-
-    .ring-pct {
-      position: absolute;
-      font-size: 0.68rem;
-      font-weight: 800;
-    }
-
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .badge-eco { background: var(--eco-soft); color: var(--eco); }
-    .badge-rica { background: var(--rica-soft); color: var(--rica); }
-    .badge-success { background: var(--success-soft); color: var(--success); }
-    .badge-gold { background: var(--gold-soft); color: var(--gold); }
-    .badge-danger { background: var(--danger-soft); color: var(--danger); }
-    .badge-muted { background: var(--bg-card-2); color: var(--text-muted); }
-
-    /* Progress bars */
-    .progress-wrap {
-      background: var(--bg-card-2);
-      border-radius: 999px;
-      height: 9px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .progress-bar {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 420ms var(--ease);
-      background: var(--accent);
-    }
-
-    /* ==================== BUTTONS ==================== */
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--bg-card-2);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 10px 15px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 120ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease), box-shadow 160ms var(--ease), opacity 160ms var(--ease);
-      font-family: inherit;
-    }
-
-    .btn:hover:not(:disabled) {
-      background: var(--bg-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn:active:not(:disabled) { transform: scale(0.97); }
-
-    .btn:focus-visible,
-    .tap-btn:focus-visible,
-    .chip:focus-visible,
-    .nav-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-primary {
-      background: var(--lime);
-      color: #0E1F12;
-      border-color: transparent;
-      box-shadow: 0 4px 14px rgba(124, 196, 67, 0.25);
-    }
-
-    [data-theme="light"] .btn-primary {
-      background: var(--forest);
-      color: var(--soft-white);
-      box-shadow: 0 4px 14px rgba(23, 61, 41, 0.22);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--lime-bright);
-      color: #0E1F12;
-    }
-
-    [data-theme="light"] .btn-primary:hover:not(:disabled) {
-      background: var(--forest-2);
-      color: var(--soft-white);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #1F1503;
-      border-color: transparent;
-    }
-
-    .btn-gold:hover:not(:disabled) {
-      background: #F6C25E;
-      color: #1F1503;
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: rgba(248, 113, 113, 0.28);
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: rgba(248, 113, 113, 0.24);
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      border-radius: 9px;
-    }
-
-    .btn-icon {
-      padding: 8px 11px;
-      font-size: 0.95rem;
-      border-radius: 11px;
-    }
-
-    /* ==================== POS PRODUCT CARDS & QUICK TAPS ==================== */
-    .product-card-eco {
-      border-top: 3px solid var(--eco);
-    }
-
-    .product-card-rica {
-      border-top: 3px solid var(--rica);
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 540px) {
-      .quick-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .tap-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-card-2);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 13px 12px;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: transform 130ms var(--ease), border-color 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
-      position: relative;
-      font-family: inherit;
-    }
-
-    .tap-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tap-btn:active { transform: scale(0.96); }
-
-    .tap-btn.eco:hover { border-color: var(--eco); background: var(--eco-soft); }
-    .tap-btn.rica:hover { border-color: var(--rica); background: var(--rica-soft); }
-
-    .tap-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .tap-title {
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .tap-plus {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      background: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-    }
-
-    .tap-btn.eco:hover .tap-plus { background: var(--eco); color: #fff; border-color: transparent; }
-    .tap-btn.rica:hover .tap-plus { background: var(--rica); color: #1b1202; border-color: transparent; }
-
-    .tap-price {
-      font-size: 1.22rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-
-    .tap-btn.eco .tap-price { color: var(--eco); }
-    .tap-btn.rica .tap-price { color: var(--rica); }
-
-    .tap-meta {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* ==================== CART / TICKET ==================== */
-    .ticket-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 260px;
-      overflow-y: auto;
-      margin-bottom: 12px;
-      padding-right: 2px;
-    }
-
-    .ticket-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 12px;
-      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
-    }
-
-    .ticket-row:hover {
-      border-color: var(--border-soft);
-    }
-
-    .ticket-total-box {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .change-box {
-      margin-top: 10px;
-      padding: 10px 13px;
-      border-radius: 11px;
-      background: var(--success-soft);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      color: var(--success);
-      animation: rowSlideIn 180ms var(--ease);
-    }
-
-    .change-box.short {
-      background: var(--danger-soft);
-      border-color: rgba(248, 113, 113, 0.35);
-      color: var(--danger);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--bg-card-2);
-      color: var(--text-muted);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.79rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 140ms var(--ease);
-    }
-
-    .chip:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    .chip:active { transform: scale(0.96); }
-
-    .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent-strong);
-    }
-
-    /* Activity icon badge */
-    .activity-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 0.95rem;
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-    }
-
-    /* ==================== FORMS ==================== */
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 11px;
-    }
-
-    @media (min-width: 560px) {
-      .form-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
-      .form-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    label.field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.77rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: var(--bg-card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    /* ==================== TABLES ==================== */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    th, td {
-      padding: 10px 11px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    tbody tr {
-      transition: background-color 120ms ease;
-    }
-
-    tbody tr:hover {
-      background: color-mix(in srgb, var(--bg-card-2) 60%, transparent);
-    }
-
-    td.right, th.right {
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    #projection-box strong { white-space: nowrap; }
-
-    /* Accounting P&L Statement */
-    .pl-table tr.pl-section td {
-      font-weight: 800;
-      background: var(--bg-card-2);
-    }
-
-    .pl-table tr.pl-total td {
-      font-weight: 900;
-      font-size: 0.96rem;
-      border-top: 2px solid var(--border);
-      border-bottom: 2px solid var(--border);
-      background: var(--accent-soft);
-    }
-
-    .pl-table td.indent {
-      padding-left: 24px;
-      color: var(--text-muted);
-    }
-
-    /* Toggle Switch */
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 9px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .toggle {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    .toggle input { opacity: 0; width: 0; height: 0; }
-
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 200ms var(--ease);
-    }
-
-    .slider::before {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      left: 2px;
-      top: 2px;
-      background: var(--text-muted);
-      border-radius: 50%;
-      transition: 200ms var(--ease);
-    }
-
-    .toggle input:checked + .slider {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .toggle input:checked + .slider::before {
-      transform: translateX(20px);
-      background: var(--accent);
-    }
-
-    /* ==================== MODAL ==================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 10, 8, 0.68);
-      backdrop-filter: blur(4px);
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 200ms var(--ease);
-    }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      max-width: 540px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      transform: scale(0.95) translateY(10px);
-      transition: transform 220ms var(--ease);
-    }
-
-    .modal-backdrop.open .modal {
-      transform: scale(1) translateY(0);
-    }
-
-    /* ==================== TOAST ==================== */
-    .toast {
-      position: fixed;
-      bottom: 86px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px) scale(0.96);
-      background: var(--bg-elev);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 10px 15px;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      z-index: 70;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 220ms var(--ease), opacity 220ms var(--ease);
-      max-width: calc(100vw - 24px);
-    }
-
-    @media (min-width: 960px) {
-      .toast { bottom: 26px; }
-    }
-
-    .toast.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-
-    .toast-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .chart-box {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 26px 14px;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .empty-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: var(--bg-card-2);
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      margin-bottom: 2px;
-    }
-
-    /* Inventory detail grid */
-    .inv-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (min-width: 520px) {
-      .inv-meta-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .inv-stat {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 9px;
-    }
-
-    .inv-stat-label {
-      font-size: 0.69rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .inv-stat-val {
-      font-size: 0.88rem;
-      font-weight: 800;
-      margin-top: 2px;
-      white-space: nowrap;
-    }
-
-    /* Reduced Motion Accessibility */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    /* Print styling */
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 0 !important;
-      }
-      .topbar, .mobile-nav, .no-print, button, .chips {
-        display: none !important;
-      }
-      .tab-panel { display: none !important; }
-      #tab-reportes { display: block !important; }
-      .card, .kpi-card {
-        box-shadow: none !important;
-        border: 1px solid #cccccc !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        break-inside: avoid;
-      }
-      .print-only-header {
-        display: block !important;
-        margin-bottom: 14px;
-        border-bottom: 2px solid #000;
-        padding-bottom: 8px;
-      }
-    }
-
-    .print-only-header { display: none; }
-  </style>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preload" href="./fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    /* Aplica el tema guardado antes de pintar, para que no parpadee. */
+    (function () {
+      try {
+        var raw = localStorage.getItem('olivacontrol_chiclayo_v1');
+        var t = raw ? JSON.parse(raw).themeV2 : null;
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'dark' ? '#0c1a12' : '#123524');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-shopping-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /> <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /> <circle cx="18" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol>
+<symbol id="i-fuel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5" /> <path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16" /> <path d="M2 21h13" /> <path d="M3 9h11" /></symbol>
+<symbol id="i-chart-column" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol>
+<symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-undo-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></symbol>
+<symbol id="i-banknote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-share-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /> <path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></symbol>
+<symbol id="i-shopping-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+<symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol>
+<symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></symbol>
+<symbol id="i-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+</svg>
 
-  <!-- Top Bar -->
-  <header class="topbar">
+  <header class="app-header">
     <div class="brand">
-      <!--
-        SLOT DE LOGOTIPO HAPPY OLIVA
-        Para usar tu propio archivo de imagen en el futuro, reemplaza el <svg> de abajo por:
-        <img src="tu-logo-happy-oliva.png" alt="Happy Oliva" />
-      -->
-      <div class="brand-logo" id="happy-oliva-logo-slot">
-        <img src="./icons/icon-192.png" alt="Logo Happy Oliva" />
-      </div>
-
+      <img class="brand-logo" src="./icons/icon-192.png" alt="" width="40" height="40" />
       <div class="brand-text">
-        <div class="brand-title-row">
-          <span class="brand-title">HAPPY OLIVA</span>
-          <span class="brand-batch-pill" id="header-batch-name">Lote #1 · Inicio Chiclayo</span>
-        </div>
-        <div class="brand-sub">Nissan B12 GLP · Control de Ruta & Contabilidad</div>
+        <h1 class="brand-name">Happy Oliva</h1>
+        <p class="brand-lote" id="header-batch-name">Lote #1</p>
       </div>
     </div>
 
-    <nav class="desktop-nav" aria-label="Navegación principal">
-      <button class="nav-btn active" data-tab="vender">🛒 Vender</button>
-      <button class="nav-btn" data-tab="rapido">⚡ Modo rápido</button>
-      <button class="nav-btn" data-tab="gastos">⛽ Gastos & Merma</button>
-      <button class="nav-btn" data-tab="reportes">📊 Reportes</button>
-      <button class="nav-btn" data-tab="lotes">📦 Lotes & Caja</button>
+    <nav class="tabs-desktop" aria-label="Secciones">
+      <button class="nav-btn" data-tab="vender"><svg class="ico"><use href="#i-shopping-cart"/></svg><span>Vender</span></button>
+      <button class="nav-btn" data-tab="rapido"><svg class="ico"><use href="#i-zap"/></svg><span>Rápido</span></button>
+      <button class="nav-btn" data-tab="gastos"><svg class="ico"><use href="#i-fuel"/></svg><span>Gastos</span></button>
+      <button class="nav-btn" data-tab="reportes"><svg class="ico"><use href="#i-chart-column"/></svg><span>Reportes</span></button>
+      <button class="nav-btn" data-tab="lotes"><svg class="ico"><use href="#i-package"/></svg><span>Lotes</span></button>
     </nav>
 
-    <div class="topbar-actions">
-      <span class="pill-stat highlight num" id="header-today-sales">Hoy: S/ 0.00</span>
-      <span class="pill-stat num" id="header-stock-kg">Stock: 47.7 kg</span>
-      <button class="btn btn-icon" id="theme-toggle" title="Cambiar modo Sol / Noche" aria-label="Cambiar modo claro u oscuro">☀️</button>
+    <div class="head-actions">
+      <div class="today-pill" aria-live="polite">
+        <span class="today-label">Hoy</span>
+        <strong class="num" id="header-today-sales">S/ 0.00</strong>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Cambiar entre modo claro y oscuro">
+        <svg class="ico"><use href="#i-moon"/></svg>
+      </button>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="main">
+    <div id="banners"></div>
 
-    <!-- ==================== MODO RAPIDO ==================== -->
-    <section id="tab-rapido" class="tab-panel">
-      <div class="card" style="max-width:760px;margin:0 auto 16px;">
-        <div class="card-header"><h2 class="card-title">⚡ Modo rápido · Venta al toque</h2><span class="badge badge-success">250 g por toque</span></div>
-        <p style="color:var(--text-muted);margin-top:0;">Toca una sola vez cuando entregues cada bolsita. La venta se registra inmediatamente.</p>
-        <div class="grid grid-2" style="gap:14px;">
-          <button class="tap-btn eco" style="min-height:145px;" onclick="quickModeSale('economica','Efectivo')"><span class="tap-top"><span class="tap-title">ECONÓMICA · EFECTIVO</span><span class="tap-plus">+</span></span><span class="tap-price">S/ 3.00</span><span class="tap-meta">¼ kg · 250 g</span></button>
-          <button class="tap-btn eco" style="min-height:145px;" onclick="quickModeSale('economica','Yape/Plin')"><span class="tap-top"><span class="tap-title">ECONÓMICA · YAPE / PLIN</span><span class="tap-plus">+</span></span><span class="tap-price">S/ 3.00</span><span class="tap-meta">¼ kg · 250 g</span></button>
-          <button class="tap-btn rica" style="min-height:145px;" onclick="quickModeSale('rica','Efectivo')"><span class="tap-top"><span class="tap-title">RICA · EFECTIVO</span><span class="tap-plus">+</span></span><span class="tap-price">S/ 5.00</span><span class="tap-meta">¼ kg · 250 g</span></button>
-          <button class="tap-btn rica" style="min-height:145px;" onclick="quickModeSale('rica','Yape/Plin')"><span class="tap-top"><span class="tap-title">RICA · YAPE / PLIN</span><span class="tap-plus">+</span></span><span class="tap-price">S/ 5.00</span><span class="tap-meta">¼ kg · 250 g</span></button>
-        </div>
-        <div class="ticket-total-box" style="margin-top:16px;">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;"><strong>Ventas rápidas de hoy</strong><strong id="quick-today-total" class="num">S/ 0.00</strong></div>
-          <div class="kpi-sub" id="quick-today-meta">0 porciones · 0.00 kg</div>
-          <div class="kpi-sub" id="quick-today-methods">Efectivo: S/ 0.00 · Yape/Plin: S/ 0.00</div>
-        </div>
-        <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:0;">Cada toque registra una venta individual en el historial y descuenta 250 g del inventario. Usa «Deshacer» en el aviso inferior si te equivocas.</p>
-      </div>
-    </section>
+    <!-- ============ VENDER ============ -->
+    <section id="tab-vender" class="tab" aria-label="Vender">
+      <div class="vender-grid">
+        <div class="col-main">
 
-    <!-- ==================== TAB 1: VENDER (POS) ==================== -->
-    <section id="tab-vender" class="tab-panel active">
-      <!-- Top Mini KPIs -->
-      <div class="grid grid-4" style="margin-bottom: 16px;">
-        <div class="kpi-card hero-kpi">
-          <div class="kpi-top">
-            <span class="kpi-label">Ventas de Hoy</span>
-            <span class="kpi-icon-dot">💰</span>
-          </div>
-          <div class="kpi-value num" id="pos-today-rev">S/ 0.00</div>
-          <div class="kpi-sub num" id="pos-today-meta">0 operaciones · 0.00 kg</div>
-        </div>
-
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">Stock Económica</span>
-            <span class="kpi-icon-dot" style="background:var(--eco-soft); color:var(--eco);">●</span>
-          </div>
-          <div class="kpi-value num" style="color:var(--eco);" id="pos-stock-eco">31.80 kg</div>
-          <div class="progress-wrap" style="margin-top:6px; height:6px;">
-            <div class="progress-bar" id="pos-stock-eco-bar" style="width:100%; background:var(--eco);"></div>
-          </div>
-          <div class="kpi-sub num" id="pos-stock-eco-q">~127 cuartos (S/ 3.00)</div>
-        </div>
-
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">Stock Rica</span>
-            <span class="kpi-icon-dot" style="background:var(--rica-soft); color:var(--rica);">★</span>
-          </div>
-          <div class="kpi-value num" style="color:var(--rica);" id="pos-stock-rica">15.90 kg</div>
-          <div class="progress-wrap" style="margin-top:6px; height:6px;">
-            <div class="progress-bar" id="pos-stock-rica-bar" style="width:100%; background:var(--rica);"></div>
-          </div>
-          <div class="kpi-sub num" id="pos-stock-rica-q">~63 cuartos (S/ 5.00)</div>
-        </div>
-
-        <div class="kpi-card">
-          <div class="recovery-flex">
-            <div style="min-width:0;">
-              <div class="kpi-label">Capital Lote</div>
-              <div class="kpi-value num" id="pos-breakeven-pct" style="margin-top:4px;">0%</div>
-              <div class="kpi-sub num" id="pos-breakeven-text">Falta recuperar S/ 232.50</div>
-            </div>
-            <div class="ring-wrap" aria-hidden="true">
-              <svg viewBox="0 0 52 52">
-                <circle class="ring-bg" cx="26" cy="26" r="20" />
-                <circle class="ring-fg" id="pos-recovery-ring" cx="26" cy="26" r="20" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
-              </svg>
-              <span class="ring-pct num" id="pos-ring-label">0%</span>
-            </div>
-          </div>
-          <div class="progress-wrap" style="display:none;">
-            <div class="progress-bar" id="pos-breakeven-bar" style="width:0%;"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pos-layout">
-        <!-- Left: Quick Tap Buttons -->
-        <div class="grid">
-          <div class="card product-card-eco">
-            <div class="card-header">
-              <h2 class="card-title">
-                <span class="badge badge-eco">ECONÓMICA</span>
-                <span id="eco-rate-label">S/ 3.00 el ¼ kg (S/ 12/kg)</span>
-              </h2>
-              <button class="btn btn-sm" onclick="openCustomSaleModal('economica')">⚖️ Peso / Monto libre</button>
-            </div>
-            <div class="quick-grid" id="eco-buttons"></div>
-          </div>
-
-          <div class="card product-card-rica">
-            <div class="card-header">
-              <h2 class="card-title">
-                <span class="badge badge-rica">★ RICA / ESPECIAL</span>
-                <span id="rica-rate-label">S/ 5.00 el ¼ kg (S/ 20/kg)</span>
-              </h2>
-              <button class="btn btn-sm" onclick="openCustomSaleModal('rica')">⚖️ Peso / Monto libre</button>
-            </div>
-            <div class="quick-grid" id="rica-buttons"></div>
-          </div>
-        </div>
-
-        <!-- Right: Ticket & Change Calculator -->
-        <div class="grid">
-          <div class="card">
-            <div class="card-header">
-              <h2 class="card-title">🧾 Despacho en Ruta</h2>
-              <label class="switch-row" style="cursor:pointer;" title="Si lo activas, cada botón registra la venta directo al tocarlo">
-                <span>Modo 1-Toque</span>
-                <span class="toggle">
-                  <input type="checkbox" id="one-tap-mode" />
-                  <span class="slider"></span>
-                </span>
-              </label>
-            </div>
-
-            <div id="ticket-container">
-              <div class="ticket-list" id="ticket-list">
-                <div class="empty-state">
-                  <div class="empty-icon">🛒</div>
-                  <span>Toca una porción a la izquierda para armar el pedido y calcular el vuelto.</span>
-                </div>
+          <div class="board">
+            <div class="board-top">
+              <div>
+                <p class="board-label">Vendido hoy</p>
+                <p class="board-big num" id="pos-today-rev">S/ 0.00</p>
+                <p class="board-sub num" id="pos-today-meta">0 ventas · 0 cuartos</p>
               </div>
+              <div class="ring" role="img" aria-label="Capital recuperado">
+                <svg viewBox="0 0 52 52">
+                  <circle class="ring-bg" cx="26" cy="26" r="21" />
+                  <circle class="ring-fg" id="pos-recovery-ring" cx="26" cy="26" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95" />
+                </svg>
+                <span class="ring-pct num" id="pos-ring-label">0%</span>
+              </div>
+            </div>
+            <p class="board-recover" id="pos-breakeven-text">Falta recuperar S/ 232.50</p>
+            <div class="meters">
+              <div class="meter" data-prod="economica">
+                <div class="meter-row"><span class="meter-name"><i class="dot"></i>Económica</span><strong class="num" id="pos-stock-eco">31.80 kg</strong></div>
+                <div class="bar"><div class="bar-fill" id="pos-stock-eco-bar"></div></div>
+                <p class="meter-sub num" id="pos-stock-eco-q">~127 cuartos</p>
+              </div>
+              <div class="meter" data-prod="rica">
+                <div class="meter-row"><span class="meter-name"><i class="dot"></i>Rica</span><strong class="num" id="pos-stock-rica">15.90 kg</strong></div>
+                <div class="bar"><div class="bar-fill" id="pos-stock-rica-bar"></div></div>
+                <p class="meter-sub num" id="pos-stock-rica-q">~63 cuartos</p>
+              </div>
+            </div>
+          </div>
 
-              <div class="ticket-total-box">
-                <div style="display:flex; justify-content:space-between; align-items:baseline;">
-                  <span style="color:var(--text-muted); font-weight:700; font-size:0.8rem; letter-spacing:0.04em;">TOTAL A COBRAR</span>
-                  <span class="num" style="font-size:1.85rem; font-weight:900; letter-spacing:-0.03em;" id="ticket-total">S/ 0.00</span>
-                </div>
-                <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-top:3px;">
-                  <span class="num" id="ticket-weight">0 g</span>
-                  <span class="num" id="ticket-profit">Ganancia est.: S/ 0.00</span>
-                </div>
+          <div class="mode-switch" role="group" aria-label="Forma de vender">
+            <button type="button" id="mode-cart" class="seg active" onclick="setOneTap(false)">Armar pedido</button>
+            <button type="button" id="mode-onetap" class="seg" onclick="setOneTap(true)">Cobrar al tocar</button>
+          </div>
+          <p class="mode-hint" id="mode-hint">Suma porciones al pedido y calcula el vuelto antes de cobrar.</p>
 
-                <!-- Cash & Change helper -->
-                <div style="margin-top:12px; border-top:1px dashed var(--border); padding-top:11px;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-                    <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">PAGA CON (CALCULADORA DE VUELTO):</span>
-                    <button class="btn btn-sm" style="padding:3px 9px;" onclick="setPaidAmount('')">Limpiar</button>
-                  </div>
-                  <div class="chips" style="margin-bottom:8px;">
-                    <button class="chip" onclick="setPaidExact()">Exacto</button>
-                    <button class="chip" onclick="setPaidAmount(5)">S/ 5</button>
-                    <button class="chip" onclick="setPaidAmount(10)">S/ 10</button>
-                    <button class="chip" onclick="setPaidAmount(20)">S/ 20</button>
-                    <button class="chip" onclick="setPaidAmount(50)">S/ 50</button>
-                  </div>
-                  <input type="number" step="0.5" min="0" id="paid-input" placeholder="Monto entregado por el cliente (S/)" class="num" />
-                  <div id="change-display" style="display:none;" class="change-box num">
-                    <span>VUELTO:</span>
-                    <span id="change-value">S/ 0.00</span>
-                  </div>
-                </div>
+          <section class="prod-block" data-prod="economica">
+            <header class="prod-head">
+              <h2><i class="dot"></i>Económica <small class="num" id="eco-rate-label"></small></h2>
+              <button class="btn btn-sm" onclick="openCustomSaleModal('economica')"><svg class="ico"><use href="#i-scale"/></svg>Peso libre</button>
+            </header>
+            <div class="pads" id="eco-buttons"></div>
+          </section>
+
+          <section class="prod-block" data-prod="rica">
+            <header class="prod-head">
+              <h2><i class="dot"></i>Rica <small class="num" id="rica-rate-label"></small></h2>
+              <button class="btn btn-sm" onclick="openCustomSaleModal('rica')"><svg class="ico"><use href="#i-scale"/></svg>Peso libre</button>
+            </header>
+            <div class="pads" id="rica-buttons"></div>
+          </section>
+        </div>
+
+        <div class="col-side">
+          <div class="sheet-backdrop" id="sheet-backdrop" onclick="closeTicketSheet()"></div>
+          <aside class="ticket-card" id="ticket-card" aria-label="Pedido actual">
+            <div class="sheet-grab" onclick="closeTicketSheet()"><span></span></div>
+            <header class="ticket-head">
+              <h2>Pedido</h2>
+              <button class="btn btn-sm btn-ghost" onclick="clearTicket()" id="ticket-clear"><svg class="ico"><use href="#i-trash-2"/></svg>Vaciar</button>
+            </header>
+
+            <div id="ticket-list" class="ticket-list"></div>
+
+            <div class="ticket-total">
+              <div class="ticket-total-row">
+                <span>Total a cobrar</span>
+                <strong class="num" id="ticket-total">S/ 0.00</strong>
+              </div>
+              <div class="ticket-total-sub num">
+                <span id="ticket-weight">0 g</span>
+                <span id="ticket-profit">Ganancia: S/ 0.00</span>
               </div>
             </div>
 
-            <!-- Payment Method & Zone -->
-            <div style="margin-bottom:12px;">
-              <div style="font-size:0.74rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">MEDIO DE PAGO:</div>
-              <div class="chips" id="pay-method-chips">
-                <button class="chip active" data-method="Efectivo">💵 Efectivo</button>
-                <button class="chip" data-method="Yape/Plin">📱 Yape / Plin</button>
+            <div class="field-block">
+              <p class="field-title">Paga con</p>
+              <div class="chips" id="paid-chips">
+                <button class="chip" onclick="setPaidExact()">Exacto</button>
+                <button class="chip" onclick="setPaidAmount(5)">S/ 5</button>
+                <button class="chip" onclick="setPaidAmount(10)">S/ 10</button>
+                <button class="chip" onclick="setPaidAmount(20)">S/ 20</button>
+                <button class="chip" onclick="setPaidAmount(50)">S/ 50</button>
+                <button class="chip" onclick="setPaidAmount(100)">S/ 100</button>
+              </div>
+              <input type="number" inputmode="decimal" step="0.1" min="0" id="paid-input" class="num" placeholder="Otro monto (S/)" />
+              <div id="change-display" class="change-box num" hidden>
+                <span id="change-label">Vuelto</span>
+                <strong id="change-value">S/ 0.00</strong>
               </div>
             </div>
 
-            <div style="margin-bottom:14px;">
-              <div style="font-size:0.74rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">ZONA / PUEBLO JOVEN:</div>
-              <div class="chips" id="zone-chips" style="margin-bottom:7px;"></div>
-              <input type="text" id="zone-custom" placeholder="Otra zona o referencia (opcional)" />
+            <div class="field-block">
+              <p class="field-title">Medio de pago</p>
+              <div class="mode-switch" id="pay-method-chips" role="group" aria-label="Medio de pago">
+                <button type="button" class="seg active" data-method="Efectivo"><svg class="ico"><use href="#i-banknote"/></svg>Efectivo</button>
+                <button type="button" class="seg" data-method="Yape/Plin"><svg class="ico"><use href="#i-smartphone"/></svg>Yape / Plin</button>
+              </div>
             </div>
 
-            <div style="display:flex; gap:9px;">
-              <button class="btn" style="flex:0.42;" onclick="clearTicket()">Limpiar</button>
-              <button class="btn btn-primary" style="flex:1; font-size:0.98rem; padding:13px;" id="checkout-btn" onclick="checkoutTicket()">✅ COBRAR Y REGISTRAR</button>
+            <div class="field-block">
+              <p class="field-title">Zona</p>
+              <div class="chips" id="zone-chips"></div>
+              <input type="text" id="zone-custom" placeholder="Otra zona (opcional)" autocomplete="off" />
             </div>
-          </div>
 
-          <!-- Today's Sales Log -->
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">📋 Actividad de Hoy</h3>
-              <span class="badge badge-muted num" id="today-count-badge">0</span>
-            </div>
-            <div id="today-sales-list" style="max-height:290px; overflow-y:auto;"></div>
-          </div>
+            <button class="btn btn-primary btn-xl" id="checkout-btn" onclick="checkoutTicket()">
+              <svg class="ico"><use href="#i-check"/></svg>Cobrar y registrar
+            </button>
+          </aside>
+
+          <section class="activity">
+            <header class="section-head">
+              <h2>Actividad de hoy</h2>
+              <div class="head-tools">
+                <span class="count-pill num" id="today-count-badge">0</span>
+                <button class="btn btn-sm" onclick="openDayClose()"><svg class="ico"><use href="#i-receipt"/></svg>Cierre</button>
+              </div>
+            </header>
+            <div id="today-sales-list" class="rows"></div>
+          </section>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: GASTOS & MERMA ==================== -->
-    <section id="tab-gastos" class="tab-panel">
-      <div class="grid grid-2">
-        <!-- Expenses -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">⛽ Gastos Operativos de Ruta</h2>
-            <span class="badge badge-gold">Caja / Salidas</span>
+    <!-- ============ MODO RÁPIDO ============ -->
+    <section id="tab-rapido" class="tab" aria-label="Modo rápido">
+      <div class="rapido">
+        <div class="rapido-top">
+          <div>
+            <h2 class="rapido-title">Modo rápido</h2>
+            <p class="rapido-sub">Un toque = un cuarto vendido.</p>
           </div>
+          <div class="rapido-today">
+            <span>Hoy</span>
+            <strong class="num" id="quick-today-total">S/ 0.00</strong>
+          </div>
+        </div>
 
-          <div style="margin-bottom:14px;">
-            <div style="font-size:0.74rem; font-weight:700; color:var(--text-muted); margin-bottom:7px;">TOQUE RÁPIDO (GLP NISSAN B12 / BOLSAS):</div>
-            <div class="chips">
-              <button class="btn btn-sm" onclick="quickExpense('GLP', 20, 'Recarga GLP ruta')">⛽ GLP S/ 20</button>
-              <button class="btn btn-sm" onclick="quickExpense('GLP', 25, 'Recarga GLP ruta')">⛽ GLP S/ 25</button>
-              <button class="btn btn-sm" onclick="quickExpense('GLP', 30, 'Recarga GLP ruta')">⛽ GLP S/ 30</button>
-              <button class="btn btn-sm" onclick="quickExpense('Bolsas', 5, 'Bolsas plásticas')">🛍️ Bolsas S/ 5</button>
-              <button class="btn btn-sm" onclick="quickExpense('Bolsas', 10, 'Bolsas plásticas')">🛍️ Bolsas S/ 10</button>
-            </div>
+        <div class="chips chips-scroll" id="rapido-zones" aria-label="Zona de venta"></div>
+
+        <div class="rpads" id="rapido-pads"></div>
+
+        <button class="undo-last" id="undo-last" onclick="undoLastSale()" disabled>
+          <svg class="ico"><use href="#i-undo-2"/></svg>
+          <span id="undo-last-text">Sin ventas hoy para deshacer</span>
+        </button>
+
+        <div class="caja">
+          <div class="caja-item"><span>Efectivo</span><strong class="num" id="quick-cash">S/ 0.00</strong></div>
+          <div class="caja-item"><span>Yape / Plin</span><strong class="num" id="quick-digital">S/ 0.00</strong></div>
+          <div class="caja-item"><span>Cuartos</span><strong class="num" id="quick-count">0</strong></div>
+        </div>
+
+        <div class="rapido-tools">
+          <button class="btn btn-sm" onclick="openDayClose()"><svg class="ico"><use href="#i-receipt"/></svg>Cierre del día</button>
+          <label class="switch-row" id="wake-row" hidden>
+            <span>Mantener pantalla encendida</span>
+            <span class="toggle"><input type="checkbox" id="wake-toggle" /><span class="slider"></span></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GASTOS ============ -->
+    <section id="tab-gastos" class="tab" aria-label="Gastos y merma">
+      <div class="two-col">
+        <section class="panel">
+          <header class="panel-head"><h2>Gasto de ruta</h2></header>
+          <p class="field-title">Un toque</p>
+          <div class="chips">
+            <button class="chip chip-act" onclick="quickExpense('GLP', 20, 'Recarga GLP')"><svg class="ico"><use href="#i-fuel"/></svg>GLP S/ 20</button>
+            <button class="chip chip-act" onclick="quickExpense('GLP', 25, 'Recarga GLP')"><svg class="ico"><use href="#i-fuel"/></svg>GLP S/ 25</button>
+            <button class="chip chip-act" onclick="quickExpense('GLP', 30, 'Recarga GLP')"><svg class="ico"><use href="#i-fuel"/></svg>GLP S/ 30</button>
+            <button class="chip chip-act" onclick="quickExpense('Bolsas', 5, 'Bolsas')"><svg class="ico"><use href="#i-shopping-bag"/></svg>Bolsas S/ 5</button>
+            <button class="chip chip-act" onclick="quickExpense('Bolsas', 10, 'Bolsas')"><svg class="ico"><use href="#i-shopping-bag"/></svg>Bolsas S/ 10</button>
           </div>
 
           <form id="expense-form" onsubmit="submitExpense(event)">
-            <div class="form-row cols-2">
-              <label class="field">
-                Categoría
+            <div class="form-row">
+              <label class="field">Categoría
                 <select id="exp-cat">
-                  <option value="GLP">⛽ GLP / Combustible</option>
-                  <option value="Bolsas">🛍️ Bolsas / Empaque</option>
-                  <option value="Mantenimiento">🔧 Balanza / Pilas / Audio</option>
-                  <option value="Otros">📝 Otros gastos de ruta</option>
+                  <option value="GLP">GLP / Combustible</option>
+                  <option value="Bolsas">Bolsas / Empaque</option>
+                  <option value="Mantenimiento">Balanza, pilas, audio</option>
+                  <option value="Otros">Otros gastos de ruta</option>
                 </select>
               </label>
-              <label class="field">
-                Monto (S/)
-                <input type="number" step="0.1" min="0.1" id="exp-amount" required placeholder="Ej. 20.00" />
+              <label class="field">Monto (S/)
+                <input type="number" inputmode="decimal" step="0.1" min="0.1" id="exp-amount" required placeholder="20.00" />
               </label>
             </div>
-            <div class="form-row cols-2">
-              <label class="field">
-                Fecha
+            <div class="form-row">
+              <label class="field">Fecha
                 <input type="date" id="exp-date" required />
               </label>
-              <label class="field">
-                Detalle / Grifo
-                <input type="text" id="exp-note" placeholder="Ej. Grifo JLO, 2 cientos bolsas" />
+              <label class="field">Detalle
+                <input type="text" id="exp-note" placeholder="Grifo JLO, 2 cientos de bolsas" autocomplete="off" />
               </label>
             </div>
-            <button type="submit" class="btn btn-gold" style="width:100%;">Registrar Gasto Operativo</button>
+            <button type="submit" class="btn btn-gold btn-block">Registrar gasto</button>
           </form>
-        </div>
+        </section>
 
-        <!-- Shrinkage / Tasting -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">⚖️ Merma y Degustación</h2>
-            <span class="badge badge-muted">Descuento de Inventario</span>
+        <section class="panel">
+          <header class="panel-head"><h2>Merma y degustación</h2></header>
+          <p class="panel-note">Lo que regalas para probar o se daña en el balde. Se descuenta del stock y entra a tu costo real.</p>
+          <p class="field-title">Un toque</p>
+          <div class="chips">
+            <button class="chip chip-act" onclick="quickShrink('economica', 50)"><i class="dot dot-eco"></i>Probar Económica 50 g</button>
+            <button class="chip chip-act" onclick="quickShrink('rica', 50)"><i class="dot dot-rica"></i>Probar Rica 50 g</button>
           </div>
-          <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0;">
-            Registra las aceitunas dadas a probar o dañadas en el balde. Se descuenta automáticamente de tus kilos disponibles y se refleja en tu costo real.
-          </p>
           <form id="shrink-form" onsubmit="submitShrink(event)">
-            <div class="form-row cols-2">
-              <label class="field">
-                Variedad
+            <div class="form-row">
+              <label class="field">Variedad
                 <select id="shrink-prod" onchange="updateShrinkPreview()">
                   <option value="economica">Económica</option>
                   <option value="rica">Rica</option>
                 </select>
               </label>
-              <label class="field">
-                Peso perdido (gramos)
-                <input type="number" step="10" min="10" id="shrink-grams" required placeholder="Ej. 250" oninput="updateShrinkPreview()" />
+              <label class="field">Gramos perdidos
+                <input type="number" inputmode="numeric" step="10" min="10" id="shrink-grams" required placeholder="250" oninput="updateShrinkPreview()" />
               </label>
             </div>
-            <div class="form-row cols-2">
-              <label class="field">
-                Fecha
+            <div class="form-row">
+              <label class="field">Fecha
                 <input type="date" id="shrink-date" required />
               </label>
-              <label class="field">
-                Motivo
+              <label class="field">Motivo
                 <select id="shrink-reason">
                   <option value="Degustación en ruta">Degustación en ruta</option>
                   <option value="Chancada / fondo de balde">Chancada / fondo de balde</option>
@@ -1521,2097 +354,207 @@
                 </select>
               </label>
             </div>
-            <div id="shrink-preview" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px; min-height:18px;" class="num"></div>
-            <button type="submit" class="btn" style="width:100%;">Descontar Merma de Inventario</button>
+            <p id="shrink-preview" class="preview num"></p>
+            <button type="submit" class="btn btn-block">Descontar del inventario</button>
           </form>
-        </div>
+        </section>
       </div>
 
-      <!-- History of expenses & shrinkage -->
-      <div class="card" style="margin-top:14px;">
-        <div class="card-header">
-          <h3 class="card-title">📑 Historial de Gastos y Pérdidas de Inventario</h3>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <section class="panel">
+        <header class="panel-head">
+          <h2>Historial de gastos y mermas</h2>
+          <div class="head-tools">
             <span class="badge badge-danger num" id="exp-only-badge">Gastos: S/ 0.00</span>
             <span class="badge badge-muted num" id="exp-total-badge">Mermas: S/ 0.00</span>
           </div>
-        </div>
-        <div class="table-wrap" id="expenses-table-wrap"></div>
-      </div>
+        </header>
+        <div id="expenses-table-wrap" class="rows"></div>
+      </section>
     </section>
 
-    <!-- ==================== TAB 3: REPORTES Y CONTABILIDAD ==================== -->
-    <section id="tab-reportes" class="tab-panel">
+    <!-- ============ REPORTES ============ -->
+    <section id="tab-reportes" class="tab" aria-label="Reportes">
       <div class="print-only-header">
-        <h2 style="margin:0;">HAPPY OLIVA — Reporte Contable</h2>
-        <div id="print-subtitle" style="font-size:12px;"></div>
+        <h2>HAPPY OLIVA — Reporte contable</h2>
+        <div id="print-subtitle"></div>
       </div>
 
-      <!-- Filters & Exports -->
-      <div class="card no-print" style="margin-bottom:16px;">
-        <div class="card-header" style="margin-bottom:10px;">
+      <section class="panel no-print">
+        <header class="panel-head">
           <div>
-            <h2 class="card-title">📊 Reportes Automáticos & Contabilidad</h2>
-            <div class="num" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;" id="rep-accumulated-sub">Ganancia acumulada histórica: S/ 0.00</div>
+            <h2>Reportes y contabilidad</h2>
+            <p class="panel-note num" id="rep-accumulated-sub">Ganancia acumulada: S/ 0.00</p>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-sm btn-primary" onclick="exportCSV()">📥 Exportar Excel (.CSV)</button>
-            <button class="btn btn-sm" onclick="copyWhatsAppReport()">📋 Copiar WhatsApp</button>
-            <button class="btn btn-sm" onclick="window.print()">🖨️ Imprimir / PDF</button>
-          </div>
+        </header>
+        <div class="chips" id="report-period-chips">
+          <button class="chip active" data-period="all">Todo el lote</button>
+          <button class="chip" data-period="today">Hoy</button>
+          <button class="chip" data-period="7d">Últimos 7 días</button>
+          <button class="chip" data-period="custom">Rango</button>
         </div>
-        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <div class="chips" id="report-period-chips">
-            <button class="chip active" data-period="all">Todo el Lote</button>
-            <button class="chip" data-period="today">Hoy</button>
-            <button class="chip" data-period="7d">Últimos 7 días</button>
-            <button class="chip" data-period="custom">Rango</button>
-          </div>
-          <div id="custom-date-range" style="display:none; gap:6px; align-items:center; flex-wrap:wrap;">
-            <input type="date" id="rep-from" style="width:auto; padding:6px 9px; font-size:0.8rem;" />
-            <span>a</span>
-            <input type="date" id="rep-to" style="width:auto; padding:6px 9px; font-size:0.8rem;" />
-            <button class="btn btn-sm" onclick="renderReports()">Aplicar</button>
-          </div>
+        <div id="custom-date-range" class="date-range" hidden>
+          <input type="date" id="rep-from" aria-label="Desde" />
+          <span>a</span>
+          <input type="date" id="rep-to" aria-label="Hasta" />
+          <button class="btn btn-sm" onclick="renderReports()">Aplicar</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-primary" onclick="exportCSV()"><svg class="ico"><use href="#i-file-spreadsheet"/></svg>Excel (.csv)</button>
+          <button class="btn btn-sm" onclick="copyWhatsAppReport()"><svg class="ico"><use href="#i-message-circle"/></svg>Copiar para WhatsApp</button>
+          <button class="btn btn-sm" onclick="window.print()"><svg class="ico"><use href="#i-printer"/></svg>Imprimir / PDF</button>
+        </div>
+      </section>
+
+      <div class="kpis">
+        <div class="kpi"><p class="kpi-label">Ingresos</p><p class="kpi-value num" id="rep-kpi-rev">S/ 0.00</p><p class="kpi-sub num" id="rep-kpi-pay"></p></div>
+        <div class="kpi"><p class="kpi-label">Utilidad neta</p><p class="kpi-value num" id="rep-kpi-net">S/ 0.00</p><p class="kpi-sub num" id="rep-kpi-margin"></p></div>
+        <div class="kpi"><p class="kpi-label">ROI vendido</p><p class="kpi-value num" id="rep-kpi-roi">0.0%</p><p class="kpi-sub num" id="rep-kpi-kg"></p></div>
+        <div class="kpi"><p class="kpi-label">Caja del lote</p><p class="kpi-value num" id="rep-kpi-cashflow">S/ 0.00</p><p class="kpi-sub num" id="rep-kpi-cashflow-sub"></p></div>
+      </div>
+
+      <div class="two-col">
+        <section class="panel">
+          <header class="panel-head"><h2>Estado de resultados</h2></header>
+          <div class="table-wrap"><table class="pl-table num" id="pl-table"></table></div>
+        </section>
+        <div class="stack">
+          <section class="panel">
+            <header class="panel-head"><h2>Rendimiento por variedad</h2></header>
+            <div class="table-wrap"><table class="num" id="prod-breakdown-table"></table></div>
+          </section>
+          <section class="panel">
+            <header class="panel-head"><h2>Proyección al liquidar el lote</h2></header>
+            <div id="projection-box"></div>
+          </section>
         </div>
       </div>
 
-      <!-- Accounting KPIs -->
-      <div class="grid grid-4" style="margin-bottom:16px;">
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">Ingresos Ventas</span>
-            <span class="kpi-icon-dot">💵</span>
-          </div>
-          <div class="kpi-value num" id="rep-kpi-rev">S/ 0.00</div>
-          <div class="kpi-sub num" id="rep-kpi-pay">Efectivo: S/ 0 · Yape: S/ 0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">Utilidad Neta</span>
-            <span class="kpi-icon-dot">📈</span>
-          </div>
-          <div class="kpi-value num" id="rep-kpi-net">S/ 0.00</div>
-          <div class="kpi-sub num" id="rep-kpi-margin">Margen neto: 0.0%</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">ROI Vendido</span>
-            <span class="kpi-icon-dot">🎯</span>
-          </div>
-          <div class="kpi-value num" id="rep-kpi-roi">0.0%</div>
-          <div class="kpi-sub num" id="rep-kpi-kg">0.00 kg vendidos</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">Flujo de Caja Lote</span>
-            <span class="kpi-icon-dot">🏦</span>
-          </div>
-          <div class="kpi-value num" id="rep-kpi-cashflow">S/ -232.50</div>
-          <div class="kpi-sub num" id="rep-kpi-cashflow-sub">Capital + gastos por recuperar</div>
-        </div>
-      </div>
-
-      <div class="grid grid-2" style="margin-bottom:16px;">
-        <!-- Formal P&L Statement -->
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">📑 Estado de Resultados (Periodo)</h3>
-          </div>
-          <div class="table-wrap">
-            <table class="pl-table num" id="pl-table"></table>
-          </div>
-        </div>
-
-        <!-- Product Breakdown, Donut & Projection -->
-        <div class="grid">
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">🌿 Rendimiento por Variedad</h3>
-            </div>
-            <div class="table-wrap">
-              <table class="num" id="prod-breakdown-table"></table>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">🔮 Proyección al Liquidar el Lote</h3>
-            </div>
-            <div id="projection-box" style="font-size:0.86rem;"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Charts & Zone -->
-      <div class="grid grid-2" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">📈 Ingresos vs. Costos y Gastos por Día</h3>
-          </div>
+      <div class="two-col">
+        <section class="panel">
+          <header class="panel-head"><h2>Ingresos vs. costos por día</h2></header>
           <div class="chart-box" id="daily-chart"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">🍩 Distribución & Zonas</h3>
-          </div>
-          <div id="mix-donut" style="margin-bottom:14px;"></div>
+        </section>
+        <section class="panel">
+          <header class="panel-head"><h2>Variedades y zonas</h2></header>
+          <div id="mix-donut"></div>
           <div id="zone-breakdown"></div>
-        </div>
+        </section>
       </div>
 
-      <!-- Daily Summary Table -->
-      <div class="card" style="margin-bottom:16px;">
-        <div class="card-header">
-          <h3 class="card-title">📅 Cierre Automático por Día</h3>
-        </div>
+      <section class="panel">
+        <header class="panel-head"><h2>A qué hora vendes más</h2></header>
+        <div id="hour-chart"></div>
+      </section>
+
+      <section class="panel">
+        <header class="panel-head"><h2>Cierre por día</h2></header>
         <div class="table-wrap" id="daily-summary-wrap"></div>
-      </div>
+      </section>
 
-      <!-- Detailed Sales Ledger -->
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">🧾 Libro Diario de Ventas</h3>
-          <span class="badge badge-muted num" id="rep-ledger-count">0 movimientos</span>
-        </div>
-        <div class="table-wrap" id="rep-ledger-wrap" style="max-height:360px; overflow-y:auto;"></div>
-      </div>
+      <section class="panel">
+        <header class="panel-head">
+          <h2>Libro de ventas</h2>
+          <span class="count-pill num" id="rep-ledger-count">0</span>
+        </header>
+        <div id="rep-ledger-wrap" class="rows rows-scroll"></div>
+      </section>
     </section>
 
-    <!-- ==================== TAB 4: LOTES, INVENTARIO & RESPALDO ==================== -->
-    <section id="tab-lotes" class="tab-panel">
-      <div class="grid grid-2" style="margin-bottom:16px;">
-        <!-- Physical Inventory -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">📦 Control de Inventario del Lote</h2>
-            <button class="btn btn-sm" onclick="openAdjustStockModal()">⚖️ Ajuste Físico</button>
-          </div>
+    <!-- ============ LOTES ============ -->
+    <section id="tab-lotes" class="tab" aria-label="Lotes e inventario">
+      <div class="two-col">
+        <section class="panel">
+          <header class="panel-head">
+            <h2>Inventario del lote</h2>
+            <button class="btn btn-sm" onclick="openAdjustStockModal()"><svg class="ico"><use href="#i-scale"/></svg>Ajuste físico</button>
+          </header>
           <div id="inventory-cards"></div>
-        </div>
+        </section>
 
-        <!-- Batch Management & Config -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">🚀 Gestión de Lotes (Vueltas)</h2>
-          </div>
-          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
-            Cuando liquides tus baldes actuales y compres mercadería nueva, cierra este lote para guardar tu ganancia histórica y arrancar el siguiente lote limpio.
-          </p>
-          <div style="display:flex; gap:9px; flex-wrap:wrap; margin-bottom:16px;">
-            <button class="btn btn-primary" onclick="openNewBatchModal()">🚀 Cerrar Lote y Empezar Nuevo</button>
-            <button class="btn" onclick="openEditBatchModal()">✏️ Editar Lote Actual</button>
-          </div>
-
-          <div style="border-top:1px solid var(--border); padding-top:14px;">
-            <div style="font-size:0.74rem; font-weight:800; color:var(--text-muted); letter-spacing:0.04em; margin-bottom:9px;">RESPALDO Y SINCRONIZACIÓN (CELULAR ↔ PC)</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-sm" onclick="exportBackupJSON()">💾 Guardar Respaldo (.JSON)</button>
-              <label class="btn btn-sm" style="cursor:pointer;">
-                📂 Cargar Respaldo (.JSON)
-                <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
-              </label>
-              <button class="btn btn-sm" onclick="loadDemoData()">🧪 Simular Ventas de Prueba</button>
-              <button class="btn btn-sm btn-danger" onclick="resetCurrentBatchMovements()">🗑️ Limpiar Movimientos del Lote</button>
+        <div class="stack">
+          <section class="panel">
+            <header class="panel-head"><h2>Lotes (vueltas)</h2></header>
+            <p class="panel-note">Cuando termines tus baldes y compres mercadería nueva, cierra el lote para guardar tu ganancia y empezar otro limpio.</p>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="openNewBatchModal()"><svg class="ico"><use href="#i-rocket"/></svg>Cerrar lote y empezar otro</button>
+              <button class="btn" onclick="openEditBatchModal()"><svg class="ico"><use href="#i-pencil"/></svg>Editar lote actual</button>
             </div>
-          </div>
+          </section>
+
+          <section class="panel">
+            <header class="panel-head"><h2>Respaldo de tus datos</h2></header>
+            <p class="panel-note">Tus ventas viven solo en este celular. Si borras los datos del navegador, se pierden. Guarda un respaldo seguido y mándatelo por WhatsApp o Drive.</p>
+            <p class="backup-status" id="backup-status"></p>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="exportBackupJSON()"><svg class="ico"><use href="#i-save"/></svg>Guardar respaldo</button>
+              <button class="btn" id="share-backup-btn" onclick="shareBackupJSON()" hidden><svg class="ico"><use href="#i-share-2"/></svg>Enviar respaldo</button>
+              <label class="btn">
+                <svg class="ico"><use href="#i-upload"/></svg>Cargar respaldo
+                <input type="file" accept=".json,application/json" hidden onchange="importBackupJSON(event)" />
+              </label>
+            </div>
+          </section>
+
+          <section class="panel" id="install-panel" hidden>
+            <header class="panel-head"><h2>Instalar la app</h2></header>
+            <p class="panel-note" id="install-note">Instálala para abrirla como una app más, sin barra del navegador.</p>
+            <div class="btn-row"><button class="btn btn-primary" id="install-btn" onclick="installApp()"><svg class="ico"><use href="#i-download"/></svg>Instalar Happy Oliva</button></div>
+          </section>
+
+          <details class="panel advanced">
+            <summary>Zona avanzada</summary>
+            <p class="panel-note">Acciones que borran o reemplazan datos. Antes de usarlas se guarda una copia por si te arrepientes.</p>
+            <div class="btn-row">
+              <button class="btn btn-sm" id="restore-prev-btn" onclick="restorePrevious()" hidden><svg class="ico"><use href="#i-history"/></svg>Volver al estado anterior</button>
+              <button class="btn btn-sm" onclick="loadDemoData()"><svg class="ico"><use href="#i-flask-conical"/></svg>Cargar ventas de prueba</button>
+              <button class="btn btn-sm btn-danger" onclick="resetCurrentBatchMovements()"><svg class="ico"><use href="#i-trash-2"/></svg>Dejar el lote en cero</button>
+            </div>
+          </details>
         </div>
       </div>
 
-      <!-- Historical Batches & Wealth Growth -->
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">🏆 Historial Acumulado de Vueltas (Crecimiento de Capital)</h3>
+      <section class="panel">
+        <header class="panel-head">
+          <h2>Historial de vueltas</h2>
           <span class="badge badge-success num" id="wealth-total-badge">Ganancia acumulada: S/ 0.00</span>
-        </div>
+        </header>
         <div class="table-wrap" id="closed-batches-wrap"></div>
-      </div>
+      </section>
     </section>
-
   </main>
 
-  <!-- Mobile Bottom Nav -->
-  <nav class="mobile-nav" aria-label="Navegación móvil">
-    <button class="nav-btn active" data-tab="vender">
-      <span style="font-size:1.15rem;">🛒</span>
-      <span>Vender</span>
+  <div class="cart-bar" id="cart-bar" hidden>
+    <button class="cart-bar-info" onclick="openTicketSheet()" aria-label="Ver pedido">
+      <span class="cart-bar-count num" id="cart-bar-count">1</span>
+      <span class="cart-bar-text"><strong class="num" id="cart-bar-total">S/ 0.00</strong><small id="cart-bar-sub">Ver pedido</small></span>
     </button>
-    <button class="nav-btn" data-tab="rapido"><span style="font-size:1.15rem;">⚡</span><span>Rápido</span></button>
-    <button class="nav-btn" data-tab="gastos">
-      <span style="font-size:1.15rem;">⛽</span>
-      <span>Gastos</span>
-    </button>
-    <button class="nav-btn" data-tab="reportes">
-      <span style="font-size:1.15rem;">📊</span>
-      <span>Reportes</span>
-    </button>
-    <button class="nav-btn" data-tab="lotes">
-      <span style="font-size:1.15rem;">📦</span>
-      <span>Lotes</span>
-    </button>
+    <button class="cart-bar-go" onclick="checkoutTicket()">Cobrar</button>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Secciones">
+    <button class="nav-btn" data-tab="vender"><svg class="ico"><use href="#i-shopping-cart"/></svg><span>Vender</span></button>
+    <button class="nav-btn" data-tab="rapido"><svg class="ico"><use href="#i-zap"/></svg><span>Rápido</span></button>
+    <button class="nav-btn" data-tab="gastos"><svg class="ico"><use href="#i-fuel"/></svg><span>Gastos</span></button>
+    <button class="nav-btn" data-tab="reportes"><svg class="ico"><use href="#i-chart-column"/></svg><span>Reportes</span></button>
+    <button class="nav-btn" data-tab="lotes"><svg class="ico"><use href="#i-package"/></svg><span>Lotes</span></button>
   </nav>
 
-  <!-- Modal -->
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
-      <div class="card-header">
-        <h3 class="card-title" id="modal-title">Modal</h3>
-        <button class="btn btn-sm" onclick="closeModal()" aria-label="Cerrar ventana">✕</button>
-      </div>
+      <div class="sheet-grab"><span></span></div>
+      <header class="modal-head">
+        <h3 id="modal-title">Ventana</h3>
+        <button class="icon-btn icon-btn-sm" onclick="closeModal()" aria-label="Cerrar ventana"><svg class="ico"><use href="#i-x"/></svg></button>
+      </header>
       <div id="modal-body"></div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="toast-dot"></span>
     <span id="toast-msg">Guardado</span>
-    <button class="btn btn-sm btn-danger" id="toast-undo" style="display:none;" onclick="undoLastAction()">Deshacer</button>
+    <button class="toast-undo" id="toast-undo" hidden onclick="undoLastAction()">Deshacer</button>
   </div>
 
-  <script>
-    // ==================== UTILITIES ====================
-    // Conserva el identificador local original para no perder movimientos guardados
-    const STORAGE_KEY = 'olivacontrol_chiclayo_v1';
-
-    function round2(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
-    function round3(n) { return Math.round((Number(n) + Number.EPSILON) * 1000) / 1000; }
-    function fmtS(n) {
-      const val = round2(n || 0);
-      return (val < 0 ? '-S/ ' : 'S/ ') + Math.abs(val).toFixed(2);
-    }
-    function fmtKg(n) { return round2(n || 0).toFixed(2) + ' kg'; }
-
-    function getLocalDateStr(d = new Date()) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    function getLocalTimeStr(d = new Date()) {
-      return d.toTimeString().slice(0, 5);
-    }
-
-    function uid() {
-      return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
-
-    function setAnimatedText(id, text) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (el.textContent !== text) {
-        const hadText = el.dataset.initialized === '1';
-        el.textContent = text;
-        el.dataset.initialized = '1';
-        if (hadText) {
-          el.classList.remove('kpi-pop');
-          void el.offsetWidth;
-          el.classList.add('kpi-pop');
-        }
-      }
-    }
-
-    // ==================== DEFAULT STATE ====================
-    function createDefaultBatch(id = 1) {
-      return {
-        id: 'lote_' + id + '_' + uid(),
-        number: id,
-        name: `Lote #${id} · Inicio Chiclayo`,
-        createdAt: getLocalDateStr(),
-        products: {
-          economica: {
-            key: 'economica',
-            label: 'Económica',
-            initialKg: 31.80,
-            investment: 120.00,
-            pricePerKg: 12.00, // S/ 3.00 el cuarto
-            adjustmentKg: 0
-          },
-          rica: {
-            key: 'rica',
-            label: 'Rica',
-            initialKg: 15.90,
-            investment: 112.50,
-            pricePerKg: 20.00, // S/ 5.00 el cuarto
-            adjustmentKg: 0
-          }
-        },
-        sales: [],
-        expenses: [],
-        shrinkages: []
-      };
-    }
-
-    function createInitialState() {
-      return {
-        theme: 'dark',
-        oneTapMode: false,
-        lastZone: 'JLO',
-        zones: ['JLO', 'La Victoria', 'P.J. Chiclayo', 'Ciudad Eten / Reque'],
-        activeBatch: createDefaultBatch(1),
-        closedBatches: []
-      };
-    }
-
-    let state = loadState();
-    let ticket = [];
-    let selectedPayMethod = 'Efectivo';
-    let reportPeriod = 'all';
-    let lastUndoFn = null;
-    let toastTimer = null;
-    let pendingConfirmAction = null;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
-        const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.activeBatch) return createInitialState();
-        return parsed;
-      } catch (e) {
-        return createInitialState();
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    // ==================== THEME & NAVIGATION ====================
-    function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme || 'dark');
-      document.getElementById('theme-toggle').textContent = state.theme === 'dark' ? '☀️' : '🌙';
-    }
-
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      saveState();
-      applyTheme();
-    });
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tabName);
-      });
-      if (tabName === 'reportes') renderReports();
-      if (tabName === 'lotes') renderBatchTab();
-      if (tabName === 'gastos') renderExpensesTab();
-    }
-
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    // ==================== CORE CALCULATIONS ====================
-    function getCostPerKg(prod) {
-      if (!prod.initialKg || prod.initialKg <= 0) return 0;
-      return prod.investment / prod.initialKg;
-    }
-
-    function getBatchStats(batch = state.activeBatch) {
-      const prods = batch.products;
-      const stats = {
-        totalInvestment: round2(prods.economica.investment + prods.rica.investment),
-        totalInitialKg: round3(prods.economica.initialKg + prods.rica.initialKg),
-        revenue: 0,
-        cashRevenue: 0,
-        yapeRevenue: 0,
-        cogs: 0,
-        expensesTotal: 0,
-        expensesByCat: { GLP: 0, Bolsas: 0, Mantenimiento: 0, Otros: 0 },
-        shrinkCost: 0,
-        byProd: {
-          economica: { soldKg: 0, shrinkKg: 0, rev: 0, cogs: 0, shrinkCost: 0 },
-          rica: { soldKg: 0, shrinkKg: 0, rev: 0, cogs: 0, shrinkCost: 0 }
-        }
-      };
-
-      const costEco = getCostPerKg(prods.economica);
-      const costRica = getCostPerKg(prods.rica);
-
-      for (const s of batch.sales) {
-        stats.revenue += s.total;
-        if (s.method === 'Yape/Plin') stats.yapeRevenue += s.total;
-        else stats.cashRevenue += s.total;
-
-        for (const item of s.items) {
-          const kg = item.grams / 1000;
-          const unitCost = item.product === 'economica' ? costEco : costRica;
-          const itemCogs = kg * unitCost;
-          stats.cogs += itemCogs;
-          stats.byProd[item.product].soldKg += kg;
-          stats.byProd[item.product].rev += item.amount;
-          stats.byProd[item.product].cogs += itemCogs;
-        }
-      }
-
-      for (const e of batch.expenses) {
-        stats.expensesTotal += e.amount;
-        const cat = stats.expensesByCat[e.category] !== undefined ? e.category : 'Otros';
-        stats.expensesByCat[cat] += e.amount;
-      }
-
-      for (const sh of batch.shrinkages) {
-        const kg = sh.grams / 1000;
-        const unitCost = sh.product === 'economica' ? costEco : costRica;
-        const c = kg * unitCost;
-        stats.shrinkCost += c;
-        stats.byProd[sh.product].shrinkKg += kg;
-        stats.byProd[sh.product].shrinkCost += c;
-      }
-
-      stats.revenue = round2(stats.revenue);
-      stats.cashRevenue = round2(stats.cashRevenue);
-      stats.yapeRevenue = round2(stats.yapeRevenue);
-      stats.cogs = round2(stats.cogs);
-      stats.expensesTotal = round2(stats.expensesTotal);
-      stats.shrinkCost = round2(stats.shrinkCost);
-      stats.grossProfit = round2(stats.revenue - stats.cogs);
-      stats.netProfit = round2(stats.grossProfit - stats.expensesTotal - stats.shrinkCost);
-      stats.totalSoldKg = round3(stats.byProd.economica.soldKg + stats.byProd.rica.soldKg);
-
-      stats.remainingKg = {
-        economica: Math.max(0, round3(prods.economica.initialKg - stats.byProd.economica.soldKg - stats.byProd.economica.shrinkKg + (prods.economica.adjustmentKg || 0))),
-        rica: Math.max(0, round3(prods.rica.initialKg - stats.byProd.rica.soldKg - stats.byProd.rica.shrinkKg + (prods.rica.adjustmentKg || 0)))
-      };
-      stats.totalRemainingKg = round3(stats.remainingKg.economica + stats.remainingKg.rica);
-
-      stats.totalCashOut = round2(stats.totalInvestment + stats.expensesTotal);
-      stats.cashBalance = round2(stats.revenue - stats.totalCashOut);
-      stats.recoveryPct = stats.totalCashOut > 0 ? Math.min(100, round2((stats.revenue / stats.totalCashOut) * 100)) : 0;
-
-      return stats;
-    }
-
-    // ==================== POS (VENDER) ====================
-    function renderQuickButtons() {
-      const pEco = state.activeBatch.products.economica.pricePerKg;
-      const pRica = state.activeBatch.products.rica.pricePerKg;
-
-      document.getElementById('eco-rate-label').textContent = `${fmtS(pEco * 0.25)} el ¼ kg (${fmtS(pEco)}/kg)`;
-      document.getElementById('rica-rate-label').textContent = `${fmtS(pRica * 0.25)} el ¼ kg (${fmtS(pRica)}/kg)`;
-
-      const ecoPresets = [
-        { title: '¼ kg (250 g)', grams: 250, amount: round2(pEco * 0.25) },
-        { title: '½ kg (500 g)', grams: 500, amount: round2(pEco * 0.50) },
-        { title: '1 kg', grams: 1000, amount: round2(pEco) },
-        { title: 'De S/ 2.00', grams: Math.round((2 / pEco) * 1000), amount: 2.00 },
-        { title: 'De S/ 1.00', grams: Math.round((1 / pEco) * 1000), amount: 1.00 }
-      ];
-
-      const ricaPresets = [
-        { title: '¼ kg (250 g)', grams: 250, amount: round2(pRica * 0.25) },
-        { title: '½ kg (500 g)', grams: 500, amount: round2(pRica * 0.50) },
-        { title: '1 kg', grams: 1000, amount: round2(pRica) },
-        { title: 'De S/ 3.00', grams: Math.round((3 / pRica) * 1000), amount: 3.00 },
-        { title: 'De S/ 2.00', grams: Math.round((2 / pRica) * 1000), amount: 2.00 }
-      ];
-
-      document.getElementById('eco-buttons').innerHTML = ecoPresets.map(p => `
-        <button class="tap-btn eco" onclick="handleQuickTap('economica', '${p.title}', ${p.grams}, ${p.amount}, this)">
-          <span class="tap-top">
-            <span class="tap-title">${p.title}</span>
-            <span class="tap-plus">+</span>
-          </span>
-          <span class="tap-price num">${fmtS(p.amount)}</span>
-          <span class="tap-meta num">${p.grams} g netos</span>
-        </button>
-      `).join('');
-
-      document.getElementById('rica-buttons').innerHTML = ricaPresets.map(p => `
-        <button class="tap-btn rica" onclick="handleQuickTap('rica', '${p.title}', ${p.grams}, ${p.amount}, this)">
-          <span class="tap-top">
-            <span class="tap-title">${p.title}</span>
-            <span class="tap-plus">+</span>
-          </span>
-          <span class="tap-price num">${fmtS(p.amount)}</span>
-          <span class="tap-meta num">${p.grams} g netos</span>
-        </button>
-      `).join('');
-    }
-
-    function handleQuickTap(product, label, grams, amount, btnEl = null) {
-      if (btnEl) {
-        btnEl.classList.remove('tap-flash');
-        void btnEl.offsetWidth;
-        btnEl.classList.add('tap-flash');
-      }
-      if (state.oneTapMode) {
-        recordSale([{ product, label, grams, amount }]);
-      } else {
-        addToTicket({ product, label, grams, amount });
-      }
-    }
-
-    function addToTicket(item) {
-      const existing = ticket.find(t => t.product === item.product && t.grams === item.grams && t.amount === item.amount);
-      let flashKey = `${item.product}_${item.grams}_${item.amount}`;
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        ticket.push({ ...item, qty: 1 });
-      }
-      renderTicket(flashKey);
-    }
-
-    function updateTicketQty(idx, delta) {
-      if (!ticket[idx]) return;
-      ticket[idx].qty += delta;
-      if (ticket[idx].qty <= 0) ticket.splice(idx, 1);
-      renderTicket();
-    }
-
-    function clearTicket() {
-      ticket = [];
-      document.getElementById('paid-input').value = '';
-      renderTicket();
-    }
-
-    function renderTicket(flashKey = null) {
-      const listEl = document.getElementById('ticket-list');
-      const totalEl = document.getElementById('ticket-total');
-      const weightEl = document.getElementById('ticket-weight');
-      const profitEl = document.getElementById('ticket-profit');
-      const checkoutBtn = document.getElementById('checkout-btn');
-
-      if (ticket.length === 0) {
-        listEl.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">🛒</div>
-            <span>Toca una porción a la izquierda para armar el pedido y calcular el vuelto.</span>
-          </div>`;
-        totalEl.textContent = 'S/ 0.00';
-        weightEl.textContent = '0 g';
-        profitEl.textContent = 'Ganancia est.: S/ 0.00';
-        checkoutBtn.style.opacity = '0.72';
-        updateChangeDisplay(0);
-        return;
-      }
-
-      checkoutBtn.style.opacity = '1';
-      let total = 0;
-      let totalGrams = 0;
-      let totalCogs = 0;
-      const costEco = getCostPerKg(state.activeBatch.products.economica);
-      const costRica = getCostPerKg(state.activeBatch.products.rica);
-
-      listEl.innerHTML = ticket.map((t, i) => {
-        const sub = round2(t.amount * t.qty);
-        const g = t.grams * t.qty;
-        const unitCost = t.product === 'economica' ? costEco : costRica;
-        total += sub;
-        totalGrams += g;
-        totalCogs += (g / 1000) * unitCost;
-        const badgeCls = t.product === 'economica' ? 'badge-eco' : 'badge-rica';
-        const prodName = t.product === 'economica' ? 'Económica' : 'Rica';
-        const rowKey = `${t.product}_${t.grams}_${t.amount}`;
-        const flashCls = flashKey === rowKey ? 'row-flash' : '';
-        return `
-          <div class="ticket-row ${flashCls}">
-            <div style="min-width:0;">
-              <div style="font-weight:700; font-size:0.86rem;">
-                <span class="badge ${badgeCls}">${prodName}</span> ${escapeHtml(t.label)}
-              </div>
-              <div class="num" style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${g} g · ${fmtS(t.amount)} c/u</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-              <button class="btn btn-sm" onclick="updateTicketQty(${i}, -1)" aria-label="Disminuir cantidad">−</button>
-              <span class="num" style="font-weight:800; min-width:18px; text-align:center;">${t.qty}</span>
-              <button class="btn btn-sm" onclick="updateTicketQty(${i}, 1)" aria-label="Aumentar cantidad">+</button>
-              <span class="num" style="font-weight:800; min-width:64px; text-align:right;">${fmtS(sub)}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      total = round2(total);
-      setAnimatedText('ticket-total', fmtS(total));
-      weightEl.textContent = totalGrams >= 1000 ? `${(totalGrams / 1000).toFixed(2)} kg` : `${totalGrams} g`;
-      profitEl.textContent = `Ganancia est.: ${fmtS(total - totalCogs)}`;
-      updateChangeDisplay(total);
-    }
-
-    function getTicketTotal() {
-      return round2(ticket.reduce((acc, t) => acc + t.amount * t.qty, 0));
-    }
-
-    function setPaidExact() {
-      const total = getTicketTotal();
-      if (total > 0) document.getElementById('paid-input').value = total.toFixed(2);
-      updateChangeDisplay(total);
-    }
-
-    function setPaidAmount(val) {
-      document.getElementById('paid-input').value = val === '' ? '' : Number(val);
-      updateChangeDisplay(getTicketTotal());
-    }
-
-    document.getElementById('paid-input').addEventListener('input', () => {
-      updateChangeDisplay(getTicketTotal());
-    });
-
-    function updateChangeDisplay(total) {
-      const box = document.getElementById('change-display');
-      const valEl = document.getElementById('change-value');
-      const raw = document.getElementById('paid-input').value;
-      if (raw === '' || total <= 0) {
-        box.style.display = 'none';
-        return;
-      }
-      const paid = Number(raw);
-      const diff = round2(paid - total);
-      box.style.display = 'flex';
-      if (diff < 0) {
-        box.classList.add('short');
-        box.querySelector('span').textContent = 'FALTA:';
-        valEl.textContent = fmtS(Math.abs(diff));
-      } else {
-        box.classList.remove('short');
-        box.querySelector('span').textContent = 'VUELTO:';
-        valEl.textContent = fmtS(diff);
-      }
-    }
-
-    function getActiveZone() {
-      const custom = document.getElementById('zone-custom').value.trim();
-      return custom || state.lastZone || 'Sin zona';
-    }
-
-    function checkoutTicket() {
-      if (ticket.length === 0) {
-        showToast('Agrega al menos una porción al carrito para cobrar');
-        return;
-      }
-      const expanded = [];
-      for (const t of ticket) {
-        expanded.push({
-          product: t.product,
-          label: t.qty > 1 ? `${t.qty}× ${t.label}` : t.label,
-          grams: t.grams * t.qty,
-          amount: round2(t.amount * t.qty)
-        });
-      }
-      recordSale(expanded);
-      clearTicket();
-    }
-
-    function quickModeSale(product, method) {
-      const p = state.activeBatch.products[product];
-      const price = round2(p.pricePerKg * 0.25);
-      const remaining = getBatchStats().remainingKg[product];
-      if (remaining + 1e-9 < 0.25) {
-        showToast(`Stock insuficiente de ${product === 'economica' ? 'económica' : 'rica'}. Quedan ${remaining.toFixed(3)} kg.`);
-        return;
-      }
-      selectedPayMethod = method;
-      recordSale([{ product, label: '¼ kg (250 g) · Modo rápido', grams: 250, amount: price }]);
-    }
-
-    function renderQuickModeStats() {
-      const today = getLocalDateStr();
-      const sales = state.activeBatch.sales.filter(s => s.date === today);
-      const total = round2(sales.reduce((a,s) => a + s.total, 0));
-      const grams = sales.reduce((a,s) => a + s.items.reduce((x,i) => x + i.grams, 0), 0);
-      const cash = round2(sales.filter(s => s.method === 'Efectivo').reduce((a,s) => a+s.total,0));
-      const digital = round2(sales.filter(s => s.method === 'Yape/Plin').reduce((a,s) => a+s.total,0));
-      const t=document.getElementById('quick-today-total'); if(t) t.textContent=fmtS(total);
-      const m=document.getElementById('quick-today-meta'); if(m) m.textContent=`${sales.reduce((a,s)=>a+s.items.length,0)} porciones/ítems · ${(grams/1000).toFixed(2)} kg vendidos hoy`;
-      const p=document.getElementById('quick-today-methods'); if(p) p.textContent=`Efectivo: ${fmtS(cash)} · Yape/Plin: ${fmtS(digital)}`;
-    }
-
-    function recordSale(items) {
-      const total = round2(items.reduce((s, i) => s + i.amount, 0));
-      const zone = getActiveZone();
-      if (document.getElementById('zone-custom').value.trim()) {
-        if (!state.zones.includes(zone)) state.zones.push(zone);
-        state.lastZone = zone;
-        document.getElementById('zone-custom').value = '';
-        renderZones();
-      }
-
-      const sale = {
-        id: 'v_' + uid(),
-        date: getLocalDateStr(),
-        time: getLocalTimeStr(),
-        items,
-        total,
-        method: selectedPayMethod,
-        zone
-      };
-
-      state.activeBatch.sales.unshift(sale);
-      saveState();
-      refreshAll();
-      showToast(`Venta registrada: ${fmtS(total)} (${selectedPayMethod})`, () => {
-        state.activeBatch.sales = state.activeBatch.sales.filter(x => x.id !== sale.id);
-        saveState();
-        refreshAll();
-      });
-    }
-
-    function deleteSale(id) {
-      const target = state.activeBatch.sales.find(s => s.id === id);
-      if (!target) return;
-      openConfirmModal({
-        title: 'Anular venta',
-        message: `¿Seguro que deseas anular esta venta de ${fmtS(target.total)} (${target.zone})? El peso regresará a tu stock.`,
-        confirmLabel: 'Sí, anular venta',
-        danger: true,
-        onConfirm: () => {
-          state.activeBatch.sales = state.activeBatch.sales.filter(s => s.id !== id);
-          saveState();
-          refreshAll();
-          showToast(`Venta anulada (${fmtS(target.total)})`, () => {
-            state.activeBatch.sales.unshift(target);
-            saveState();
-            refreshAll();
-          });
-        }
-      });
-    }
-
-    function openCustomSaleModal(prodKey) {
-      const prod = state.activeBatch.products[prodKey];
-      const baseP = prod.pricePerKg;
-      openModal(`Venta libre · ${prod.label}`, `
-        <form onsubmit="submitCustomSale(event, '${prodKey}')">
-          <div class="form-row cols-2">
-            <label class="field">
-              Peso (gramos)
-              <input type="number" id="cs-grams" min="10" step="5" value="250" oninput="syncCustomFromGrams(${baseP})" required />
-            </label>
-            <label class="field">
-              Precio total (S/)
-              <input type="number" id="cs-amount" min="0.5" step="0.1" value="${(baseP * 0.25).toFixed(2)}" required />
-            </label>
-          </div>
-          <div style="font-size:0.79rem; color:var(--text-muted); margin-bottom:14px;">
-            Referencia: ${fmtS(baseP)}/kg (${fmtS(baseP * 0.25)} el ¼ kg). Puedes ajustar el monto libremente si haces descuento o combo.
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Agregar porción</button>
-        </form>
-      `);
-    }
-
-    function syncCustomFromGrams(pricePerKg) {
-      const g = Number(document.getElementById('cs-grams').value || 0);
-      document.getElementById('cs-amount').value = round2((g / 1000) * pricePerKg).toFixed(2);
-    }
-
-    function submitCustomSale(e, prodKey) {
-      e.preventDefault();
-      const grams = Number(document.getElementById('cs-grams').value);
-      const amount = round2(Number(document.getElementById('cs-amount').value));
-      if (grams <= 0 || amount <= 0) {
-        showToast('Ingresa un peso y monto mayores a cero');
-        return;
-      }
-      closeModal();
-      handleQuickTap(prodKey, `Libre (${grams} g)`, grams, amount);
-    }
-
-    // Pay method & Zone selectors
-    document.querySelectorAll('#pay-method-chips .chip').forEach(ch => {
-      ch.addEventListener('click', () => {
-        selectedPayMethod = ch.dataset.method;
-        document.querySelectorAll('#pay-method-chips .chip').forEach(c => c.classList.remove('active'));
-        ch.classList.add('active');
-      });
-    });
-
-    function renderZones() {
-      const wrap = document.getElementById('zone-chips');
-      wrap.innerHTML = state.zones.map((z, idx) => `
-        <button class="chip ${state.lastZone === z ? 'active' : ''}" onclick="selectZoneByIndex(${idx})">${escapeHtml(z)}</button>
-      `).join('');
-    }
-
-    function selectZoneByIndex(idx) {
-      const z = state.zones[idx];
-      if (!z) return;
-      state.lastZone = z;
-      document.getElementById('zone-custom').value = '';
-      saveState();
-      renderZones();
-    }
-
-    document.getElementById('one-tap-mode').checked = !!state.oneTapMode;
-    document.getElementById('one-tap-mode').addEventListener('change', (e) => {
-      state.oneTapMode = e.target.checked;
-      saveState();
-      showToast(state.oneTapMode ? 'Modo 1-Toque activado: registra al instante' : 'Modo Carrito activado: suma ítems y calcula vuelto');
-    });
-
-    function renderPosHeaderAndList() {
-      const stats = getBatchStats();
-      const today = getLocalDateStr();
-      const todaySales = state.activeBatch.sales.filter(s => s.date === today);
-      const todayRev = round2(todaySales.reduce((a, b) => a + b.total, 0));
-      const todayKg = round2(todaySales.reduce((a, b) => a + b.items.reduce((x, i) => x + i.grams / 1000, 0), 0));
-
-      document.getElementById('header-batch-name').textContent = state.activeBatch.name;
-      setAnimatedText('header-today-sales', `Hoy: ${fmtS(todayRev)}`);
-      setAnimatedText('header-stock-kg', `Stock: ${stats.totalRemainingKg.toFixed(1)} kg`);
-
-      setAnimatedText('pos-today-rev', fmtS(todayRev));
-      document.getElementById('pos-today-meta').textContent = `${todaySales.length} ventas · ${todayKg.toFixed(2)} kg`;
-
-      const ecoPct = state.activeBatch.products.economica.initialKg > 0
-        ? Math.max(0, Math.min(100, (stats.remainingKg.economica / state.activeBatch.products.economica.initialKg) * 100))
-        : 0;
-      const ricaPct = state.activeBatch.products.rica.initialKg > 0
-        ? Math.max(0, Math.min(100, (stats.remainingKg.rica / state.activeBatch.products.rica.initialKg) * 100))
-        : 0;
-
-      setAnimatedText('pos-stock-eco', fmtKg(stats.remainingKg.economica));
-      document.getElementById('pos-stock-eco-bar').style.width = `${ecoPct}%`;
-      document.getElementById('pos-stock-eco-q').textContent = `~${Math.floor(stats.remainingKg.economica / 0.25)} cuartos (${fmtS(state.activeBatch.products.economica.pricePerKg * 0.25)})`;
-
-      setAnimatedText('pos-stock-rica', fmtKg(stats.remainingKg.rica));
-      document.getElementById('pos-stock-rica-bar').style.width = `${ricaPct}%`;
-      document.getElementById('pos-stock-rica-q').textContent = `~${Math.floor(stats.remainingKg.rica / 0.25)} cuartos (${fmtS(state.activeBatch.products.rica.pricePerKg * 0.25)})`;
-
-      const pctInt = `${stats.recoveryPct.toFixed(0)}%`;
-      setAnimatedText('pos-breakeven-pct', pctInt);
-      document.getElementById('pos-ring-label').textContent = pctInt;
-      const circumference = 125.66;
-      const offset = circumference - (stats.recoveryPct / 100) * circumference;
-      document.getElementById('pos-recovery-ring').style.strokeDashoffset = offset;
-      document.getElementById('pos-breakeven-bar').style.width = `${stats.recoveryPct}%`;
-
-      if (stats.cashBalance >= 0) {
-        document.getElementById('pos-breakeven-text').textContent = `¡Recuperado! Libre: ${fmtS(stats.cashBalance)}`;
-        document.getElementById('pos-breakeven-text').style.color = 'var(--success)';
-      } else {
-        document.getElementById('pos-breakeven-text').textContent = `Falta recuperar ${fmtS(Math.abs(stats.cashBalance))}`;
-        document.getElementById('pos-breakeven-text').style.color = 'var(--text-muted)';
-      }
-
-      document.getElementById('today-count-badge').textContent = todaySales.length;
-      const listEl = document.getElementById('today-sales-list');
-      if (todaySales.length === 0) {
-        listEl.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">☀️</div>
-            <span>Aún no registras ventas hoy. ¡Lista la balanza y el colador!</span>
-          </div>`;
-      } else {
-        listEl.innerHTML = todaySales.map(s => {
-          const summary = s.items.map(i => `${i.product === 'economica' ? 'Eco' : 'Rica'} ${i.label}`).join(' + ');
-          const payIcon = s.method === 'Yape/Plin' ? '📱' : '💵';
-          return `
-            <div class="ticket-row" style="margin-bottom:7px;">
-              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                <div class="activity-icon">${payIcon}</div>
-                <div style="min-width:0;">
-                  <div style="font-weight:700; font-size:0.84rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(summary)}</div>
-                  <div style="font-size:0.73rem; color:var(--text-muted);">${s.time} · ${escapeHtml(s.method)} · ${escapeHtml(s.zone)}</div>
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-                <span class="num" style="font-weight:800; color:var(--accent-strong); white-space:nowrap;">+${fmtS(s.total)}</span>
-                <button class="btn btn-sm btn-danger" onclick="deleteSale('${s.id}')" title="Anular venta" aria-label="Anular venta">✕</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    // ==================== GASTOS & MERMA ====================
-    function quickExpense(category, amount, note) {
-      const exp = {
-        id: 'g_' + uid(),
-        date: getLocalDateStr(),
-        category,
-        amount: round2(amount),
-        note
-      };
-      state.activeBatch.expenses.unshift(exp);
-      saveState();
-      refreshAll();
-      showToast(`Gasto registrado: ${category} ${fmtS(amount)}`, () => {
-        state.activeBatch.expenses = state.activeBatch.expenses.filter(x => x.id !== exp.id);
-        saveState();
-        refreshAll();
-      });
-    }
-
-    function submitExpense(e) {
-      e.preventDefault();
-      const category = document.getElementById('exp-cat').value;
-      const amount = round2(Number(document.getElementById('exp-amount').value));
-      if (!amount || amount <= 0) {
-        showToast('Ingresa un monto mayor a cero');
-        return;
-      }
-      const date = document.getElementById('exp-date').value || getLocalDateStr();
-      const note = document.getElementById('exp-note').value.trim() || category;
-      const exp = { id: 'g_' + uid(), date, category, amount, note };
-      state.activeBatch.expenses.unshift(exp);
-      document.getElementById('exp-amount').value = '';
-      document.getElementById('exp-note').value = '';
-      saveState();
-      refreshAll();
-      showToast(`Gasto registrado: ${fmtS(amount)}`, () => {
-        state.activeBatch.expenses = state.activeBatch.expenses.filter(x => x.id !== exp.id);
-        saveState();
-        refreshAll();
-      });
-    }
-
-    function updateShrinkPreview() {
-      const prodKey = document.getElementById('shrink-prod').value;
-      const grams = Number(document.getElementById('shrink-grams').value || 0);
-      const previewEl = document.getElementById('shrink-preview');
-      if (!grams || grams <= 0) {
-        previewEl.textContent = '';
-        return;
-      }
-      const costKg = getCostPerKg(state.activeBatch.products[prodKey]);
-      const val = (grams / 1000) * costKg;
-      previewEl.textContent = `Impacto al costo (${fmtS(costKg)}/kg): -${fmtS(val)}`;
-    }
-
-    function submitShrink(e) {
-      e.preventDefault();
-      const product = document.getElementById('shrink-prod').value;
-      const grams = Number(document.getElementById('shrink-grams').value);
-      if (!grams || grams <= 0) {
-        showToast('Ingresa los gramos perdidos');
-        return;
-      }
-      const date = document.getElementById('shrink-date').value || getLocalDateStr();
-      const reason = document.getElementById('shrink-reason').value;
-      const sh = { id: 'm_' + uid(), date, product, grams, reason };
-      state.activeBatch.shrinkages.unshift(sh);
-      document.getElementById('shrink-grams').value = '';
-      updateShrinkPreview();
-      saveState();
-      refreshAll();
-      showToast(`Merma descontada: ${grams} g (${product === 'economica' ? 'Económica' : 'Rica'})`, () => {
-        state.activeBatch.shrinkages = state.activeBatch.shrinkages.filter(x => x.id !== sh.id);
-        saveState();
-        refreshAll();
-      });
-    }
-
-    function deleteExpense(id) {
-      const target = state.activeBatch.expenses.find(e => e.id === id);
-      if (!target) return;
-      openConfirmModal({
-        title: 'Eliminar gasto',
-        message: `¿Eliminar el gasto "${target.note}" de ${fmtS(target.amount)}?`,
-        confirmLabel: 'Sí, eliminar',
-        danger: true,
-        onConfirm: () => {
-          state.activeBatch.expenses = state.activeBatch.expenses.filter(e => e.id !== id);
-          saveState();
-          refreshAll();
-          showToast('Gasto eliminado', () => {
-            state.activeBatch.expenses.unshift(target);
-            saveState();
-            refreshAll();
-          });
-        }
-      });
-    }
-
-    function deleteShrink(id) {
-      const target = state.activeBatch.shrinkages.find(s => s.id === id);
-      if (!target) return;
-      openConfirmModal({
-        title: 'Eliminar registro de merma',
-        message: `¿Eliminar esta merma de ${target.grams} g (${target.product === 'economica' ? 'Económica' : 'Rica'})?`,
-        confirmLabel: 'Sí, eliminar',
-        danger: true,
-        onConfirm: () => {
-          state.activeBatch.shrinkages = state.activeBatch.shrinkages.filter(s => s.id !== id);
-          saveState();
-          refreshAll();
-          showToast('Merma eliminada', () => {
-            state.activeBatch.shrinkages.unshift(target);
-            saveState();
-            refreshAll();
-          });
-        }
-      });
-    }
-
-    function renderExpensesTab() {
-      const today = getLocalDateStr();
-      if (!document.getElementById('exp-date').value) document.getElementById('exp-date').value = today;
-      if (!document.getElementById('shrink-date').value) document.getElementById('shrink-date').value = today;
-
-      const prodSel = document.getElementById('shrink-prod');
-      const ecoCost = getCostPerKg(state.activeBatch.products.economica);
-      const ricaCost = getCostPerKg(state.activeBatch.products.rica);
-      prodSel.options[0].textContent = `Económica (${fmtS(ecoCost)}/kg)`;
-      prodSel.options[1].textContent = `Rica (${fmtS(ricaCost)}/kg)`;
-      updateShrinkPreview();
-
-      const stats = getBatchStats();
-      document.getElementById('exp-only-badge').textContent = `Gastos: ${fmtS(stats.expensesTotal)}`;
-      document.getElementById('exp-total-badge').textContent = `Mermas: ${fmtS(stats.shrinkCost)}`;
-
-      const rows = [
-        ...state.activeBatch.expenses.map(e => ({ ...e, kind: 'expense' })),
-        ...state.activeBatch.shrinkages.map(s => ({ ...s, kind: 'shrink' }))
-      ].sort((a, b) => b.date.localeCompare(a.date));
-
-      const wrap = document.getElementById('expenses-table-wrap');
-      if (rows.length === 0) {
-        wrap.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">⛽</div>
-            <span>No hay gastos ni mermas registrados en este lote todavía.</span>
-          </div>`;
-        return;
-      }
-
-      wrap.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Fecha</th>
-              <th>Clase</th>
-              <th>Detalle</th>
-              <th class="right">Impacto</th>
-              <th class="right">Acción</th>
-            </tr>
-          </thead>
-          <tbody class="num">
-            ${rows.map(r => {
-              if (r.kind === 'expense') {
-                return `
-                  <tr>
-                    <td>${r.date}</td>
-                    <td><span class="badge badge-gold">Gasto · ${escapeHtml(r.category)}</span></td>
-                    <td>${escapeHtml(r.note)}</td>
-                    <td class="right" style="color:var(--danger); font-weight:700;">-${fmtS(r.amount)}</td>
-                    <td class="right"><button class="btn btn-sm btn-danger" onclick="deleteExpense('${r.id}')" aria-label="Eliminar gasto">✕</button></td>
-                  </tr>
-                `;
-              } else {
-                const uc = r.product === 'economica' ? ecoCost : ricaCost;
-                const val = (r.grams / 1000) * uc;
-                return `
-                  <tr>
-                    <td>${r.date}</td>
-                    <td><span class="badge badge-muted">Merma · ${r.product === 'economica' ? 'Eco' : 'Rica'}</span></td>
-                    <td>${r.grams} g · ${escapeHtml(r.reason)}</td>
-                    <td class="right" style="color:var(--text-muted); font-weight:700;">-${fmtS(val)}</td>
-                    <td class="right"><button class="btn btn-sm btn-danger" onclick="deleteShrink('${r.id}')" aria-label="Eliminar merma">✕</button></td>
-                  </tr>
-                `;
-              }
-            }).join('')}
-          </tbody>
-        </table>
-      `;
-    }
-
-    // ==================== REPORTES & CONTABILIDAD ====================
-    document.querySelectorAll('#report-period-chips .chip').forEach(ch => {
-      ch.addEventListener('click', () => {
-        reportPeriod = ch.dataset.period;
-        document.querySelectorAll('#report-period-chips .chip').forEach(c => c.classList.remove('active'));
-        ch.classList.add('active');
-        document.getElementById('custom-date-range').style.display = reportPeriod === 'custom' ? 'flex' : 'none';
-        renderReports();
-      });
-    });
-
-    function getFilteredPeriodData() {
-      const batch = state.activeBatch;
-      const today = getLocalDateStr();
-      let from = '0000-00-00';
-      let to = '9999-12-31';
-
-      if (reportPeriod === 'today') {
-        from = today;
-        to = today;
-      } else if (reportPeriod === '7d') {
-        const d = new Date();
-        d.setDate(d.getDate() - 6);
-        from = getLocalDateStr(d);
-        to = today;
-      } else if (reportPeriod === 'custom') {
-        from = document.getElementById('rep-from').value || '0000-00-00';
-        to = document.getElementById('rep-to').value || '9999-12-31';
-      }
-
-      const inRange = dt => dt >= from && dt <= to;
-      return {
-        from,
-        to,
-        sales: batch.sales.filter(s => inRange(s.date)),
-        expenses: batch.expenses.filter(e => inRange(e.date)),
-        shrinkages: batch.shrinkages.filter(sh => inRange(sh.date))
-      };
-    }
-
-    function computePeriodMetrics(filtered) {
-      const prods = state.activeBatch.products;
-      const costEco = getCostPerKg(prods.economica);
-      const costRica = getCostPerKg(prods.rica);
-
-      let rev = 0, cash = 0, yape = 0, cogs = 0, soldKg = 0;
-      const byProd = {
-        economica: { kg: 0, rev: 0, cogs: 0 },
-        rica: { kg: 0, rev: 0, cogs: 0 }
-      };
-      const byZone = {};
-      const byDay = {};
-
-      for (const s of filtered.sales) {
-        rev += s.total;
-        if (s.method === 'Yape/Plin') yape += s.total;
-        else cash += s.total;
-
-        if (!byZone[s.zone]) byZone[s.zone] = { rev: 0, count: 0 };
-        byZone[s.zone].rev += s.total;
-        byZone[s.zone].count += 1;
-
-        if (!byDay[s.date]) byDay[s.date] = { rev: 0, cost: 0, kg: 0, count: 0 };
-        byDay[s.date].rev += s.total;
-        byDay[s.date].count += 1;
-
-        for (const it of s.items) {
-          const kg = it.grams / 1000;
-          const uc = it.product === 'economica' ? costEco : costRica;
-          const c = kg * uc;
-          cogs += c;
-          soldKg += kg;
-          byDay[s.date].cost += c;
-          byDay[s.date].kg += kg;
-          byProd[it.product].kg += kg;
-          byProd[it.product].rev += it.amount;
-          byProd[it.product].cogs += c;
-        }
-      }
-
-      let expTotal = 0;
-      const expCat = { GLP: 0, Bolsas: 0, Mantenimiento: 0, Otros: 0 };
-      for (const e of filtered.expenses) {
-        expTotal += e.amount;
-        expCat[e.category] = (expCat[e.category] || 0) + e.amount;
-        if (!byDay[e.date]) byDay[e.date] = { rev: 0, cost: 0, kg: 0, count: 0 };
-        byDay[e.date].cost += e.amount;
-      }
-
-      let shrinkCost = 0;
-      for (const sh of filtered.shrinkages) {
-        const kg = sh.grams / 1000;
-        const uc = sh.product === 'economica' ? costEco : costRica;
-        const c = kg * uc;
-        shrinkCost += c;
-        if (!byDay[sh.date]) byDay[sh.date] = { rev: 0, cost: 0, kg: 0, count: 0 };
-        byDay[sh.date].cost += c;
-      }
-
-      rev = round2(rev);
-      cogs = round2(cogs);
-      expTotal = round2(expTotal);
-      shrinkCost = round2(shrinkCost);
-      const grossProfit = round2(rev - cogs);
-      const netProfit = round2(grossProfit - expTotal - shrinkCost);
-      const grossMargin = rev > 0 ? round2((grossProfit / rev) * 100) : 0;
-      const netMargin = rev > 0 ? round2((netProfit / rev) * 100) : 0;
-      const costBase = cogs + expTotal + shrinkCost;
-      const roi = costBase > 0 ? round2((netProfit / costBase) * 100) : 0;
-
-      return {
-        rev, cash: round2(cash), yape: round2(yape), cogs, soldKg: round3(soldKg),
-        expTotal, expCat, shrinkCost, grossProfit, netProfit,
-        grossMargin, netMargin, roi, byProd, byZone, byDay
-      };
-    }
-
-    function renderReports() {
-      const filtered = getFilteredPeriodData();
-      const m = computePeriodMetrics(filtered);
-      const fullStats = getBatchStats();
-      const totalHistProfit = round2(state.closedBatches.reduce((a, b) => a + b.netProfit, 0) + fullStats.netProfit);
-
-      document.getElementById('rep-accumulated-sub').textContent =
-        `Ganancia acumulada histórica (todos los lotes): ${fmtS(totalHistProfit)}`;
-
-      document.getElementById('print-subtitle').textContent =
-        `${state.activeBatch.name} · Generado: ${getLocalDateStr()} ${getLocalTimeStr()}`;
-
-      setAnimatedText('rep-kpi-rev', fmtS(m.rev));
-      document.getElementById('rep-kpi-pay').textContent = `Efectivo: ${fmtS(m.cash)} · Yape: ${fmtS(m.yape)}`;
-
-      const netEl = document.getElementById('rep-kpi-net');
-      setAnimatedText('rep-kpi-net', fmtS(m.netProfit));
-      netEl.style.color = m.netProfit >= 0 ? 'var(--success)' : 'var(--danger)';
-      document.getElementById('rep-kpi-margin').textContent = `Margen neto: ${m.netMargin.toFixed(1)}%`;
-
-      setAnimatedText('rep-kpi-roi', `${m.roi.toFixed(1)}%`);
-      document.getElementById('rep-kpi-kg').textContent = `${m.soldKg.toFixed(2)} kg vendidos`;
-
-      const cfEl = document.getElementById('rep-kpi-cashflow');
-      setAnimatedText('rep-kpi-cashflow', fmtS(fullStats.cashBalance));
-      cfEl.style.color = fullStats.cashBalance >= 0 ? 'var(--success)' : 'var(--gold)';
-      document.getElementById('rep-kpi-cashflow-sub').textContent =
-        fullStats.cashBalance >= 0 ? 'Inversión + gastos 100% recuperados' : 'Falta recuperar inversión + gastos';
-
-      // P&L Table
-      document.getElementById('pl-table').innerHTML = `
-        <tbody>
-          <tr class="pl-section">
-            <td>(+) Ingresos Totales por Ventas</td>
-            <td class="right">${fmtS(m.rev)}</td>
-          </tr>
-          <tr>
-            <td class="indent">Aceituna Económica (${m.byProd.economica.kg.toFixed(2)} kg)</td>
-            <td class="right">${fmtS(m.byProd.economica.rev)}</td>
-          </tr>
-          <tr>
-            <td class="indent">Aceituna Rica (${m.byProd.rica.kg.toFixed(2)} kg)</td>
-            <td class="right">${fmtS(m.byProd.rica.rev)}</td>
-          </tr>
-          <tr>
-            <td>(−) Costo de Mercadería Vendida (COGS)</td>
-            <td class="right" style="color:var(--danger);">-${fmtS(m.cogs)}</td>
-          </tr>
-          <tr class="pl-section">
-            <td>(=) Utilidad Bruta Comercial (${m.grossMargin.toFixed(1)}%)</td>
-            <td class="right">${fmtS(m.grossProfit)}</td>
-          </tr>
-          <tr>
-            <td>(−) Gastos Operativos</td>
-            <td class="right" style="color:var(--danger);">-${fmtS(m.expTotal)}</td>
-          </tr>
-          <tr>
-            <td class="indent">GLP / Combustible Nissan B12</td>
-            <td class="right">-${fmtS(m.expCat.GLP || 0)}</td>
-          </tr>
-          <tr>
-            <td class="indent">Bolsas / Empaques</td>
-            <td class="right">-${fmtS(m.expCat.Bolsas || 0)}</td>
-          </tr>
-          <tr>
-            <td class="indent">Mantenimiento y Otros</td>
-            <td class="right">-${fmtS((m.expCat.Mantenimiento || 0) + (m.expCat.Otros || 0))}</td>
-          </tr>
-          <tr>
-            <td>(−) Mermas y Degustación (al costo)</td>
-            <td class="right" style="color:var(--danger);">-${fmtS(m.shrinkCost)}</td>
-          </tr>
-          <tr class="pl-total">
-            <td>(=) UTILIDAD NETA OPERATIVA (${m.netMargin.toFixed(1)}%)</td>
-            <td class="right" style="color:${m.netProfit >= 0 ? 'var(--success)' : 'var(--danger)'};">${fmtS(m.netProfit)}</td>
-          </tr>
-        </tbody>
-      `;
-
-      // Product Breakdown
-      const pEco = m.byProd.economica;
-      const pRica = m.byProd.rica;
-      const gEco = round2(pEco.rev - pEco.cogs);
-      const gRica = round2(pRica.rev - pRica.cogs);
-      document.getElementById('prod-breakdown-table').innerHTML = `
-        <thead>
-          <tr>
-            <th>Variedad</th>
-            <th class="right">Kilos</th>
-            <th class="right">Ingresos</th>
-            <th class="right">Util. Bruta</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="badge badge-eco">Económica</span></td>
-            <td class="right">${pEco.kg.toFixed(2)} kg</td>
-            <td class="right">${fmtS(pEco.rev)}</td>
-            <td class="right" style="color:var(--success); font-weight:700;">${fmtS(gEco)}</td>
-          </tr>
-          <tr>
-            <td><span class="badge badge-rica">Rica</span></td>
-            <td class="right">${pRica.kg.toFixed(2)} kg</td>
-            <td class="right">${fmtS(pRica.rev)}</td>
-            <td class="right" style="color:var(--success); font-weight:700;">${fmtS(gRica)}</td>
-          </tr>
-        </tbody>
-      `;
-
-      // Projection
-      const prods = state.activeBatch.products;
-      const avgPriceEco = fullStats.byProd.economica.soldKg > 0 ? fullStats.byProd.economica.rev / fullStats.byProd.economica.soldKg : prods.economica.pricePerKg;
-      const avgPriceRica = fullStats.byProd.rica.soldKg > 0 ? fullStats.byProd.rica.rev / fullStats.byProd.rica.soldKg : prods.rica.pricePerKg;
-      const estRemRev = round2(fullStats.remainingKg.economica * avgPriceEco + fullStats.remainingKg.rica * avgPriceRica);
-      const estFinalRev = round2(fullStats.revenue + estRemRev);
-      const estFinalNet = round2(estFinalRev - fullStats.totalInvestment - fullStats.expensesTotal);
-      const estFinalROI = (fullStats.totalInvestment + fullStats.expensesTotal) > 0
-        ? round2((estFinalNet / (fullStats.totalInvestment + fullStats.expensesTotal)) * 100)
-        : 0;
-
-      document.getElementById('projection-box').innerHTML = `
-        <div style="display:grid; gap:8px;" class="num">
-          <div style="display:flex; justify-content:space-between; gap:10px;">
-            <span style="color:var(--text-muted);">Venta pendiente estimada (${fullStats.totalRemainingKg.toFixed(2)} kg):</span>
-            <strong>${fmtS(estRemRev)}</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; gap:10px;">
-            <span style="color:var(--text-muted);">Ingresos totales proyectados del lote:</span>
-            <strong>${fmtS(estFinalRev)}</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; gap:10px; border-top:1px dashed var(--border); padding-top:8px;">
-            <span style="color:var(--text-muted);">Ganancia neta final proyectada (descontando gastos actuales):</span>
-            <strong style="color:var(--accent-strong); font-size:1.05rem;">${fmtS(estFinalNet)}</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <span style="color:var(--text-muted);">ROI final proyectado del lote:</span>
-            <span class="badge badge-success">${estFinalROI.toFixed(1)}%</span>
-          </div>
-        </div>
-      `;
-
-      renderDailyChart(m.byDay);
-      renderMixDonut(m);
-      renderZoneBreakdown(m.byZone, m.rev);
-      renderDailySummary(m.byDay);
-      renderLedger(filtered.sales);
-    }
-
-    function renderMixDonut(m) {
-      const container = document.getElementById('mix-donut');
-      if (m.rev <= 0) {
-        container.innerHTML = '';
-        return;
-      }
-      const ecoPct = (m.byProd.economica.rev / m.rev) * 100;
-      const ricaPct = 100 - ecoPct;
-      const circ = 2 * Math.PI * 26;
-      const ecoLen = (ecoPct / 100) * circ;
-      const ricaLen = (ricaPct / 100) * circ;
-
-      container.innerHTML = `
-        <div style="display:flex; align-items:center; gap:14px; background:var(--bg-card-2); padding:11px 13px; border-radius:13px; border:1px solid var(--border);">
-          <svg viewBox="0 0 68 68" width="66" height="66" style="flex-shrink:0; transform:rotate(-90deg);">
-            <circle cx="34" cy="34" r="26" fill="none" stroke="var(--bg-card)" stroke-width="10" />
-            <circle cx="34" cy="34" r="26" fill="none" stroke="var(--eco)" stroke-width="10"
-              stroke-dasharray="${ecoLen.toFixed(2)} ${circ.toFixed(2)}" />
-            <circle cx="34" cy="34" r="26" fill="none" stroke="var(--rica)" stroke-width="10"
-              stroke-dasharray="${ricaLen.toFixed(2)} ${circ.toFixed(2)}"
-              stroke-dashoffset="-${ecoLen.toFixed(2)}" />
-          </svg>
-          <div style="flex:1; font-size:0.8rem;" class="num">
-            <div style="font-weight:800; margin-bottom:4px;">Participación en Ventas</div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
-              <span><span style="color:var(--eco);">●</span> Económica</span>
-              <strong>${ecoPct.toFixed(0)}% (${fmtS(m.byProd.economica.rev)})</strong>
-            </div>
-            <div style="display:flex; justify-content:space-between;">
-              <span><span style="color:var(--rica);">●</span> Rica</span>
-              <strong>${ricaPct.toFixed(0)}% (${fmtS(m.byProd.rica.rev)})</strong>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderDailySummary(byDay) {
-      const wrap = document.getElementById('daily-summary-wrap');
-      const days = Object.keys(byDay).sort().reverse();
-      if (days.length === 0) {
-        wrap.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">📅</div>
-            <span>No hay movimientos diarios registrados en este periodo.</span>
-          </div>`;
-        return;
-      }
-      wrap.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Fecha</th>
-              <th class="right">Ventas (#)</th>
-              <th class="right">Kilos</th>
-              <th class="right">Ingresos</th>
-              <th class="right">Costo + Gastos</th>
-              <th class="right">Utilidad del Día</th>
-            </tr>
-          </thead>
-          <tbody class="num">
-            ${days.map(d => {
-              const info = byDay[d];
-              const util = round2(info.rev - info.cost);
-              return `
-                <tr>
-                  <td><strong>${d}</strong></td>
-                  <td class="right">${info.count}</td>
-                  <td class="right">${info.kg.toFixed(2)} kg</td>
-                  <td class="right">${fmtS(info.rev)}</td>
-                  <td class="right" style="color:var(--text-muted);">-${fmtS(info.cost)}</td>
-                  <td class="right" style="font-weight:800; color:${util >= 0 ? 'var(--success)' : 'var(--danger)'};">${fmtS(util)}</td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderDailyChart(byDay) {
-      const container = document.getElementById('daily-chart');
-      const days = Object.keys(byDay).sort();
-      if (days.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">📈</div>
-            <span>Registra ventas o gastos para ver el gráfico diario.</span>
-          </div>`;
-        return;
-      }
-
-      const maxVal = Math.max(10, ...days.map(d => Math.max(byDay[d].rev, byDay[d].cost)));
-      const barGroupW = 62;
-      const padL = 46, padR = 16, padT = 18, padB = 34;
-      const chartH = 152;
-      const width = Math.max(330, padL + padR + days.length * barGroupW);
-      const height = chartH + padT + padB;
-
-      const midY = padT + chartH / 2;
-      const bars = days.map((d, i) => {
-        const x0 = padL + i * barGroupW + 8;
-        const revH = (byDay[d].rev / maxVal) * chartH;
-        const costH = (byDay[d].cost / maxVal) * chartH;
-        const label = d.slice(5);
-        return `
-          <g>
-            <rect x="${x0}" y="${padT + chartH - revH}" width="19" height="${Math.max(3, revH)}" rx="5" fill="var(--accent)">
-              <title>${d} Ingresos: ${fmtS(byDay[d].rev)}</title>
-            </rect>
-            <rect x="${x0 + 22}" y="${padT + chartH - costH}" width="19" height="${Math.max(3, costH)}" rx="5" fill="var(--gold)">
-              <title>${d} Costos+Gastos: ${fmtS(byDay[d].cost)}</title>
-            </rect>
-            <text x="${x0 + 20}" y="${padT + chartH + 17}" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600">${label}</text>
-          </g>
-        `;
-      }).join('');
-
-      container.innerHTML = `
-        <div style="display:flex; gap:16px; font-size:0.77rem; font-weight:700; margin-bottom:8px;">
-          <span><span style="display:inline-block; width:10px; height:10px; background:var(--accent); border-radius:3px; margin-right:4px;"></span> Ingresos</span>
-          <span><span style="display:inline-block; width:10px; height:10px; background:var(--gold); border-radius:3px; margin-right:4px;"></span> Costo + Gastos</span>
-        </div>
-        <svg viewBox="0 0 ${width} ${height}" style="width:100%; min-width:${Math.min(width, 460)}px; height:auto;">
-          <line x1="${padL}" y1="${padT}" x2="${width - padR}" y2="${padT}" stroke="var(--border)" stroke-dasharray="3 4" />
-          <line x1="${padL}" y1="${midY}" x2="${width - padR}" y2="${midY}" stroke="var(--border)" stroke-dasharray="3 4" />
-          <line x1="${padL}" y1="${padT + chartH}" x2="${width - padR}" y2="${padT + chartH}" stroke="var(--border)" />
-          <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" fill="var(--text-muted)" font-size="10">S/${Math.ceil(maxVal)}</text>
-          <text x="${padL - 6}" y="${midY + 4}" text-anchor="end" fill="var(--text-muted)" font-size="10">S/${Math.ceil(maxVal / 2)}</text>
-          <text x="${padL - 6}" y="${padT + chartH + 3}" text-anchor="end" fill="var(--text-muted)" font-size="10">S/0</text>
-          ${bars}
-        </svg>
-      `;
-    }
-
-    function renderZoneBreakdown(byZone, totalRev) {
-      const wrap = document.getElementById('zone-breakdown');
-      const entries = Object.entries(byZone).sort((a, b) => b[1].rev - a[1].rev);
-      if (entries.length === 0) {
-        wrap.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">📍</div>
-            <span>Aún no hay ventas por zona en este periodo.</span>
-          </div>`;
-        return;
-      }
-      wrap.innerHTML = entries.map(([zone, info]) => {
-        const pct = totalRev > 0 ? (info.rev / totalRev) * 100 : 0;
-        return `
-          <div style="margin-bottom:11px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:5px; gap:8px;">
-              <strong>${escapeHtml(zone)} <span style="color:var(--text-muted); font-weight:500;">(${info.count} ventas)</span></strong>
-              <span class="num" style="font-weight:800; white-space:nowrap;">${fmtS(info.rev)} (${pct.toFixed(0)}%)</span>
-            </div>
-            <div class="progress-wrap">
-              <div class="progress-bar" style="width:${pct}%;"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderLedger(sales) {
-      document.getElementById('rep-ledger-count').textContent = `${sales.length} movimientos`;
-      const wrap = document.getElementById('rep-ledger-wrap');
-      if (sales.length === 0) {
-        wrap.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">🧾</div>
-            <span>No hay movimientos en el periodo seleccionado.</span>
-          </div>`;
-        return;
-      }
-      wrap.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Fecha / Hora</th>
-              <th>Detalle</th>
-              <th>Zona</th>
-              <th>Pago</th>
-              <th class="right">Peso</th>
-              <th class="right">Total</th>
-            </tr>
-          </thead>
-          <tbody class="num">
-            ${sales.map(s => {
-              const g = s.items.reduce((a, b) => a + b.grams, 0);
-              const desc = s.items.map(i => `${i.product === 'economica' ? 'Eco' : 'Rica'} ${i.label}`).join(', ');
-              return `
-                <tr>
-                  <td style="white-space:nowrap;">${s.date} ${s.time}</td>
-                  <td>${escapeHtml(desc)}</td>
-                  <td>${escapeHtml(s.zone)}</td>
-                  <td><span class="badge badge-muted">${escapeHtml(s.method)}</span></td>
-                  <td class="right">${g} g</td>
-                  <td class="right" style="font-weight:800;">${fmtS(s.total)}</td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
-      `;
-    }
-
-    // ==================== EXPORTS & WHATSAPP ====================
-    function exportCSV() {
-      const batch = state.activeBatch;
-      const stats = getBatchStats();
-      const lines = [
-        ['REPORTE CONTABLE - HAPPY OLIVA CHICLAYO', batch.name],
-        ['Generado', `${getLocalDateStr()} ${getLocalTimeStr()}`],
-        [],
-        ['RESUMEN DEL LOTE', 'Valor'],
-        ['Inversion Mercaderia (S/)', stats.totalInvestment.toFixed(2)],
-        ['Ingresos por Ventas (S/)', stats.revenue.toFixed(2)],
-        ['Costo Mercaderia Vendida COGS (S/)', stats.cogs.toFixed(2)],
-        ['Utilidad Bruta (S/)', stats.grossProfit.toFixed(2)],
-        ['Gastos Operativos GLP/Bolsas/Otros (S/)', stats.expensesTotal.toFixed(2)],
-        ['Mermas al costo (S/)', stats.shrinkCost.toFixed(2)],
-        ['Utilidad Neta Operativa (S/)', stats.netProfit.toFixed(2)],
-        ['Stock Restante Economica (kg)', stats.remainingKg.economica.toFixed(2)],
-        ['Stock Restante Rica (kg)', stats.remainingKg.rica.toFixed(2)],
-        [],
-        ['LIBRO DIARIO DE VENTAS'],
-        ['Fecha', 'Hora', 'Detalle', 'Gramos', 'Total (S/)', 'Medio Pago', 'Zona']
-      ];
-
-      for (const s of batch.sales) {
-        const g = s.items.reduce((a, b) => a + b.grams, 0);
-        const desc = s.items.map(i => `${i.product === 'economica' ? 'Eco' : 'Rica'} ${i.label}`).join(' + ');
-        lines.push([s.date, s.time, desc, g, s.total.toFixed(2), s.method, s.zone]);
-      }
-
-      lines.push([], ['GASTOS Y MERMAS'], ['Fecha', 'Tipo', 'Detalle', 'Monto/Impacto (S/)']);
-      for (const e of batch.expenses) {
-        lines.push([e.date, e.category, e.note, (-e.amount).toFixed(2)]);
-      }
-      const costEco = getCostPerKg(batch.products.economica);
-      const costRica = getCostPerKg(batch.products.rica);
-      for (const sh of batch.shrinkages) {
-        const uc = sh.product === 'economica' ? costEco : costRica;
-        const val = (sh.grams / 1000) * uc;
-        lines.push([sh.date, `Merma ${sh.product === 'economica' ? 'Eco' : 'Rica'}`, `${sh.grams} g - ${sh.reason}`, (-val).toFixed(2)]);
-      }
-
-      const csvContent = '\uFEFF' + lines.map(row =>
-        row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(';')
-      ).join('\r\n');
-
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `HappyOliva_${batch.name.replace(/[^a-zA-Z0-9]/g, '_')}_${getLocalDateStr()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Archivo Excel (.CSV) descargado');
-    }
-
-    function copyWhatsAppReport() {
-      const filtered = getFilteredPeriodData();
-      const m = computePeriodMetrics(filtered);
-      const stats = getBatchStats();
-      const text = [
-        `🌿 *REPORTE HAPPY OLIVA* (${state.activeBatch.name})`,
-        `📅 Fecha: ${getLocalDateStr()}`,
-        `💰 *Ventas:* ${fmtS(m.rev)} (${m.soldKg.toFixed(2)} kg)`,
-        `   • Efectivo: ${fmtS(m.cash)} | Yape/Plin: ${fmtS(m.yape)}`,
-        `⛽ *Gastos operativos:* ${fmtS(m.expTotal)}`,
-        `📊 *Utilidad neta:* ${fmtS(m.netProfit)} (Margen ${m.netMargin.toFixed(1)}%)`,
-        `📦 *Stock restante:* Eco ${stats.remainingKg.economica.toFixed(2)} kg | Rica ${stats.remainingKg.rica.toFixed(2)} kg`,
-        `🏦 *Flujo lote:* ${stats.cashBalance >= 0 ? 'Recuperado! Libre ' + fmtS(stats.cashBalance) : 'Falta recuperar ' + fmtS(Math.abs(stats.cashBalance))}`
-      ].join('\n');
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Reporte copiado para WhatsApp'));
-      } else {
-        openModal('Copiar reporte', `<textarea rows="9" readonly>${escapeHtml(text)}</textarea>`);
-      }
-    }
-
-    // ==================== LOTES, INVENTARIO & RESPALDO ====================
-    function getStockStatusBadge(pct) {
-      if (pct <= 0) return '<span class="badge badge-danger">Agotado</span>';
-      if (pct <= 25) return '<span class="badge badge-gold">Stock bajo</span>';
-      if (pct <= 55) return '<span class="badge badge-eco">Stock medio</span>';
-      return '<span class="badge badge-success">Óptimo</span>';
-    }
-
-    function renderBatchTab() {
-      const batch = state.activeBatch;
-      const stats = getBatchStats();
-      const prods = batch.products;
-
-      const makeCard = (key, colorVar, badgeCls) => {
-        const p = prods[key];
-        const rem = stats.remainingKg[key];
-        const pct = p.initialKg > 0 ? Math.max(0, Math.min(100, (rem / p.initialKg) * 100)) : 0;
-        const costKg = getCostPerKg(p);
-        const remCostValue = round2(rem * costKg);
-        const remRetailValue = round2(rem * p.pricePerKg);
-        const statusBadge = getStockStatusBadge(pct);
-
-        return `
-          <div style="background:var(--bg-card-2); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-              <div style="display:flex; align-items:center; gap:7px;">
-                <span class="badge ${badgeCls}">${p.label.toUpperCase()}</span>
-                ${statusBadge}
-              </div>
-              <strong class="num" style="color:${colorVar}; font-size:1.15rem; white-space:nowrap;">${rem.toFixed(2)} kg disponibles</strong>
-            </div>
-
-            <div class="progress-wrap" style="margin-bottom:6px;">
-              <div class="progress-bar" style="width:${pct}%; background:${colorVar};"></div>
-            </div>
-            <div class="num" style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">
-              <span>Existencia: <strong>${pct.toFixed(1)}%</strong> (${Math.floor(rem / 0.25)} cuartos aprox.)</span>
-              <span>Costo unit.: ${fmtS(costKg)}/kg</span>
-            </div>
-
-            <div class="inv-meta-grid num">
-              <div class="inv-stat">
-                <div class="inv-stat-label">Inicial</div>
-                <div class="inv-stat-val">${p.initialKg.toFixed(2)} kg</div>
-              </div>
-              <div class="inv-stat">
-                <div class="inv-stat-label">Vendido</div>
-                <div class="inv-stat-val">${stats.byProd[key].soldKg.toFixed(2)} kg</div>
-              </div>
-              <div class="inv-stat">
-                <div class="inv-stat-label">Mermas</div>
-                <div class="inv-stat-val">${stats.byProd[key].shrinkKg.toFixed(2)} kg</div>
-              </div>
-              <div class="inv-stat">
-                <div class="inv-stat-label">Valor al Costo</div>
-                <div class="inv-stat-val">${fmtS(remCostValue)}</div>
-              </div>
-              <div class="inv-stat">
-                <div class="inv-stat-label">Valor Venta Est.</div>
-                <div class="inv-stat-val" style="color:var(--accent-strong);">${fmtS(remRetailValue)}</div>
-              </div>
-              <div class="inv-stat">
-                <div class="inv-stat-label">Inversión Lote</div>
-                <div class="inv-stat-val">${fmtS(p.investment)}</div>
-              </div>
-            </div>
-          </div>
-        `;
-      };
-
-      document.getElementById('inventory-cards').innerHTML =
-        makeCard('economica', 'var(--eco)', 'badge-eco') +
-        makeCard('rica', 'var(--rica)', 'badge-rica');
-
-      // Closed batches
-      const totalHistProfit = round2(state.closedBatches.reduce((a, b) => a + b.netProfit, 0) + stats.netProfit);
-      document.getElementById('wealth-total-badge').textContent = `Ganancia acumulada: ${fmtS(totalHistProfit)}`;
-
-      const wrap = document.getElementById('closed-batches-wrap');
-      if (state.closedBatches.length === 0) {
-        wrap.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">🏆</div>
-            <span>Este es tu Lote #1. Cuando termines de venderlo y cierres la vuelta, verás aquí tu crecimiento de capital.</span>
-          </div>`;
-      } else {
-        wrap.innerHTML = `
-          <table>
-            <thead>
-              <tr>
-                <th>Lote</th>
-                <th>Periodo</th>
-                <th class="right">Inversión</th>
-                <th class="right">Ventas</th>
-                <th class="right">Gastos</th>
-                <th class="right">Utilidad Neta</th>
-                <th class="right">ROI</th>
-              </tr>
-            </thead>
-            <tbody class="num">
-              ${state.closedBatches.map(b => `
-                <tr>
-                  <td><strong>${escapeHtml(b.name)}</strong></td>
-                  <td>${b.createdAt} → ${b.closedAt}</td>
-                  <td class="right">${fmtS(b.investment)}</td>
-                  <td class="right">${fmtS(b.revenue)}</td>
-                  <td class="right">${fmtS(b.expenses)}</td>
-                  <td class="right" style="color:var(--success); font-weight:800;">${fmtS(b.netProfit)}</td>
-                  <td class="right"><span class="badge badge-success">${b.roi.toFixed(1)}%</span></td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        `;
-      }
-    }
-
-    function openAdjustStockModal() {
-      const stats = getBatchStats();
-      openModal('Ajustar Stock Físico Real', `
-        <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0;">
-          Si pesaste tus baldes y te queda un peso distinto al calculado, ingresa aquí cuántos kilos reales tienes ahora en cada balde.
-        </p>
-        <form onsubmit="submitAdjustStock(event)">
-          <div class="form-row cols-2">
-            <label class="field">
-              Económica real ahora (kg)
-              <input type="number" step="0.05" min="0" id="adj-eco" value="${stats.remainingKg.economica.toFixed(2)}" required />
-            </label>
-            <label class="field">
-              Rica real ahora (kg)
-              <input type="number" step="0.05" min="0" id="adj-rica" value="${stats.remainingKg.rica.toFixed(2)}" required />
-            </label>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Cuadrar Inventario</button>
-        </form>
-      `);
-    }
-
-    function submitAdjustStock(e) {
-      e.preventDefault();
-      const stats = getBatchStats();
-      const newEco = Number(document.getElementById('adj-eco').value);
-      const newRica = Number(document.getElementById('adj-rica').value);
-      const batch = state.activeBatch;
-      batch.products.economica.adjustmentKg = round3((batch.products.economica.adjustmentKg || 0) + (newEco - stats.remainingKg.economica));
-      batch.products.rica.adjustmentKg = round3((batch.products.rica.adjustmentKg || 0) + (newRica - stats.remainingKg.rica));
-      saveState();
-      closeModal();
-      refreshAll();
-      showToast('Inventario físico cuadrado correctamente');
-    }
-
-    function openEditBatchModal() {
-      const b = state.activeBatch;
-      openModal('Editar Lote Actual', `
-        <form onsubmit="submitEditBatch(event)">
-          <label class="field" style="margin-bottom:10px;">
-            Nombre del Lote
-            <input type="text" id="eb-name" value="${escapeHtml(b.name)}" required />
-          </label>
-          <div class="form-row cols-3">
-            <label class="field">Eco Kg iniciales<input type="number" step="0.1" id="eb-eco-kg" value="${b.products.economica.initialKg}" required /></label>
-            <label class="field">Eco Costo (S/)<input type="number" step="0.5" id="eb-eco-inv" value="${b.products.economica.investment}" required /></label>
-            <label class="field">Eco Venta/kg (S/)<input type="number" step="0.5" id="eb-eco-p" value="${b.products.economica.pricePerKg}" required /></label>
-          </div>
-          <div class="form-row cols-3">
-            <label class="field">Rica Kg iniciales<input type="number" step="0.1" id="eb-rica-kg" value="${b.products.rica.initialKg}" required /></label>
-            <label class="field">Rica Costo (S/)<input type="number" step="0.5" id="eb-rica-inv" value="${b.products.rica.investment}" required /></label>
-            <label class="field">Rica Venta/kg (S/)<input type="number" step="0.5" id="eb-rica-p" value="${b.products.rica.pricePerKg}" required /></label>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Guardar Cambios</button>
-        </form>
-      `);
-    }
-
-    function submitEditBatch(e) {
-      e.preventDefault();
-      const b = state.activeBatch;
-      b.name = document.getElementById('eb-name').value.trim();
-      b.products.economica.initialKg = Number(document.getElementById('eb-eco-kg').value);
-      b.products.economica.investment = Number(document.getElementById('eb-eco-inv').value);
-      b.products.economica.pricePerKg = Number(document.getElementById('eb-eco-p').value);
-      b.products.rica.initialKg = Number(document.getElementById('eb-rica-kg').value);
-      b.products.rica.investment = Number(document.getElementById('eb-rica-inv').value);
-      b.products.rica.pricePerKg = Number(document.getElementById('eb-rica-p').value);
-      saveState();
-      closeModal();
-      refreshAll();
-      showToast('Lote actualizado');
-    }
-
-    function openNewBatchModal() {
-      const nextNum = state.activeBatch.number + 1;
-      const stats = getBatchStats();
-      openModal(`Cerrar Lote #${state.activeBatch.number} e Iniciar Lote #${nextNum}`, `
-        <div style="background:var(--bg-card-2); padding:11px 13px; border-radius:12px; border:1px solid var(--border); margin-bottom:13px; font-size:0.83rem;" class="num">
-          <strong>Resumen que se archivará en tu historial:</strong><br/>
-          Ventas: ${fmtS(stats.revenue)} · Gastos: ${fmtS(stats.expensesTotal)} · <strong>Utilidad Neta: ${fmtS(stats.netProfit)}</strong>
-        </div>
-        <form onsubmit="submitNewBatch(event, ${nextNum})">
-          <label class="field" style="margin-bottom:10px;">
-            Nombre del nuevo lote
-            <input type="text" id="nb-name" value="Lote #${nextNum} · Recompra" required />
-          </label>
-          <div class="form-row cols-3">
-            <label class="field">Eco Kg nuevos<input type="number" step="0.1" id="nb-eco-kg" value="47.7" required /></label>
-            <label class="field">Eco Costo (S/)<input type="number" step="0.5" id="nb-eco-inv" value="180" required /></label>
-            <label class="field">Eco Venta/kg<input type="number" step="0.5" id="nb-eco-p" value="${state.activeBatch.products.economica.pricePerKg}" required /></label>
-          </div>
-          <div class="form-row cols-3">
-            <label class="field">Rica Kg nuevos<input type="number" step="0.1" id="nb-rica-kg" value="31.8" required /></label>
-            <label class="field">Rica Costo (S/)<input type="number" step="0.5" id="nb-rica-inv" value="225" required /></label>
-            <label class="field">Rica Venta/kg<input type="number" step="0.5" id="nb-rica-p" value="${state.activeBatch.products.rica.pricePerKg}" required /></label>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Archivar Actual y Arrancar Lote #${nextNum}</button>
-        </form>
-      `);
-    }
-
-    function submitNewBatch(e, nextNum) {
-      e.preventDefault();
-      const b = state.activeBatch;
-      const stats = getBatchStats(b);
-      const base = stats.totalInvestment + stats.expensesTotal;
-      const cashNet = round2(stats.revenue - base);
-      state.closedBatches.unshift({
-        name: b.name,
-        createdAt: b.createdAt,
-        closedAt: getLocalDateStr(),
-        investment: stats.totalInvestment,
-        revenue: stats.revenue,
-        expenses: stats.expensesTotal,
-        netProfit: cashNet,
-        roi: base > 0 ? round2((cashNet / base) * 100) : 0
-      });
-
-      const nb = createDefaultBatch(nextNum);
-      nb.name = document.getElementById('nb-name').value.trim();
-      nb.products.economica.initialKg = Number(document.getElementById('nb-eco-kg').value);
-      nb.products.economica.investment = Number(document.getElementById('nb-eco-inv').value);
-      nb.products.economica.pricePerKg = Number(document.getElementById('nb-eco-p').value);
-      nb.products.rica.initialKg = Number(document.getElementById('nb-rica-kg').value);
-      nb.products.rica.investment = Number(document.getElementById('nb-rica-inv').value);
-      nb.products.rica.pricePerKg = Number(document.getElementById('nb-rica-p').value);
-
-      state.activeBatch = nb;
-      saveState();
-      closeModal();
-      refreshAll();
-      showToast(`¡Arrancó ${nb.name}!`);
-    }
-
-    function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `HappyOliva_Respaldo_${getLocalDateStr()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Respaldo JSON descargado');
-    }
-
-    function importBackupJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!parsed.activeBatch || !parsed.activeBatch.products) throw new Error('Formato inválido');
-          openConfirmModal({
-            title: 'Restaurar respaldo JSON',
-            message: `¿Cargar el respaldo de "${parsed.activeBatch.name}"? Esto reemplazará los datos actuales en este navegador.`,
-            confirmLabel: 'Sí, restaurar respaldo',
-            danger: false,
-            onConfirm: () => {
-              state = parsed;
-              saveState();
-              applyTheme();
-              refreshAll();
-              showToast('Respaldo cargado correctamente');
-            }
-          });
-        } catch (err) {
-          showToast('Error: el archivo de respaldo no tiene un formato válido');
-        } finally {
-          e.target.value = '';
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function applyDemoDataInternal() {
-      const today = new Date();
-      const dStr = (offset) => {
-        const d = new Date(today);
-        d.setDate(d.getDate() + offset);
-        return getLocalDateStr(d);
-      };
-      state.activeBatch.sales = [
-        { id: uid(), date: dStr(-2), time: '16:20', items: [{ product: 'economica', label: '¼ kg (250 g)', grams: 250, amount: 3 }, { product: 'rica', label: '¼ kg (250 g)', grams: 250, amount: 5 }], total: 8, method: 'Efectivo', zone: 'JLO' },
-        { id: uid(), date: dStr(-2), time: '17:05', items: [{ product: 'economica', label: '½ kg (500 g)', grams: 500, amount: 6 }], total: 6, method: 'Yape/Plin', zone: 'JLO' },
-        { id: uid(), date: dStr(-2), time: '18:10', items: [{ product: 'rica', label: '½ kg (500 g)', grams: 500, amount: 10 }], total: 10, method: 'Efectivo', zone: 'JLO' },
-        { id: uid(), date: dStr(-1), time: '16:40', items: [{ product: 'economica', label: '1 kg', grams: 1000, amount: 12 }], total: 12, method: 'Efectivo', zone: 'La Victoria' },
-        { id: uid(), date: dStr(-1), time: '17:55', items: [{ product: 'rica', label: '¼ kg (250 g)', grams: 250, amount: 5 }], total: 5, method: 'Yape/Plin', zone: 'La Victoria' },
-        { id: uid(), date: dStr(0), time: '09:30', items: [{ product: 'economica', label: '¼ kg (250 g)', grams: 250, amount: 3 }, { product: 'economica', label: '¼ kg (250 g)', grams: 250, amount: 3 }], total: 6, method: 'Efectivo', zone: 'P.J. Chiclayo' },
-        { id: uid(), date: dStr(0), time: '10:15', items: [{ product: 'rica', label: '1 kg', grams: 1000, amount: 20 }], total: 20, method: 'Yape/Plin', zone: 'P.J. Chiclayo' }
-      ];
-      state.activeBatch.expenses = [
-        { id: uid(), date: dStr(-2), category: 'GLP', amount: 20, note: 'Grifo JLO' },
-        { id: uid(), date: dStr(-2), category: 'Bolsas', amount: 5, note: '2 cientos bolsas' },
-        { id: uid(), date: dStr(0), category: 'GLP', amount: 20, note: 'Recarga domingo' }
-      ];
-      state.activeBatch.shrinkages = [
-        { id: uid(), date: dStr(-1), product: 'economica', grams: 150, reason: 'Degustación en ruta' }
-      ];
-      saveState();
-      refreshAll();
-      showToast('Datos de prueba cargados. ¡Revisa Reportes!');
-    }
-
-    function loadDemoData() {
-      const b = state.activeBatch;
-      if (b.sales.length > 0 || b.expenses.length > 0 || b.shrinkages.length > 0) {
-        openConfirmModal({
-          title: 'Cargar datos de prueba',
-          message: 'Esto reemplazará los movimientos actuales del lote por ventas de ejemplo. ¿Deseas continuar?',
-          confirmLabel: 'Sí, cargar prueba',
-          danger: true,
-          onConfirm: applyDemoDataInternal
-        });
-      } else {
-        applyDemoDataInternal();
-      }
-    }
-
-    function resetCurrentBatchMovements() {
-      openConfirmModal({
-        title: 'Limpiar movimientos del lote',
-        message: '¿Seguro que deseas borrar todas las ventas, gastos y mermas del lote actual para dejarlo en cero?',
-        confirmLabel: 'Sí, dejar en cero',
-        danger: true,
-        onConfirm: () => {
-          state.activeBatch.sales = [];
-          state.activeBatch.expenses = [];
-          state.activeBatch.shrinkages = [];
-          state.activeBatch.products.economica.adjustmentKg = 0;
-          state.activeBatch.products.rica.adjustmentKg = 0;
-          saveState();
-          refreshAll();
-          showToast('Lote reiniciado en cero');
-        }
-      });
-    }
-
-    // ==================== MODAL, CONFIRM & TOAST ====================
-    function openModal(title, html) {
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-body').innerHTML = html;
-      document.getElementById('modal-backdrop').classList.add('open');
-      setTimeout(() => {
-        const firstInput = document.querySelector('#modal-body input, #modal-body button');
-        if (firstInput) firstInput.focus();
-      }, 60);
-    }
-
-    function openConfirmModal({ title, message, confirmLabel = 'Confirmar', danger = false, onConfirm }) {
-      pendingConfirmAction = onConfirm;
-      openModal(title, `
-        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0; margin-bottom:18px;">${escapeHtml(message)}</p>
-        <div style="display:flex; gap:10px; justify-content:flex-end;">
-          <button class="btn" onclick="closeModal()">Cancelar</button>
-          <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" onclick="executePendingConfirm()">${escapeHtml(confirmLabel)}</button>
-        </div>
-      `);
-    }
-
-    function executePendingConfirm() {
-      const fn = pendingConfirmAction;
-      pendingConfirmAction = null;
-      closeModal();
-      if (typeof fn === 'function') fn();
-    }
-
-    function closeModal() {
-      document.getElementById('modal-backdrop').classList.remove('open');
-      pendingConfirmAction = null;
-    }
-
-    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'modal-backdrop') closeModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.getElementById('modal-backdrop').classList.contains('open')) {
-        closeModal();
-      }
-    });
-
-    function showToast(msg, undoFn = null) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      const undoBtn = document.getElementById('toast-undo');
-      lastUndoFn = undoFn;
-      undoBtn.style.display = undoFn ? 'inline-flex' : 'none';
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
-    }
-
-    function undoLastAction() {
-      if (lastUndoFn) {
-        const fn = lastUndoFn;
-        lastUndoFn = null;
-        fn();
-        document.getElementById('toast').classList.remove('show');
-      }
-    }
-
-    // ==================== INIT ====================
-    function refreshAll() {
-      renderQuickButtons();
-      renderQuickModeStats();
-      renderZones();
-      renderPosHeaderAndList();
-      renderTicket();
-      renderExpensesTab();
-      renderReports();
-      renderBatchTab();
-    }
-
-    applyTheme();
-    document.getElementById('rep-from').value = state.activeBatch.createdAt || getLocalDateStr();
-    document.getElementById('rep-to').value = getLocalDateStr();
-    refreshAll();
-
-    // Progressive Web App: register service worker relative to GitHub Pages project path
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA service worker:', err));
-      });
-    }
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
